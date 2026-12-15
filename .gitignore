@@ -1,0 +1,6 @@
+node_modules/
+apps/
+reports/
+allure-results/
+*.log
+.env
