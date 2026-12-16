@@ -1,3 +1,5 @@
+export type LoginField = 'username' | 'password';
+
 class LoginScreen {
 
   get title() {
@@ -24,10 +26,13 @@ class LoginScreen {
     return $('id=com.saucelabs.mydemoapp.android:id/passwordErrorTV');
   }
 
+  errorUnder(field: LoginField) {
+    return field === 'username' ? this.usernameError : this.passwordError;
+  }
+
   listedUsername(position: number) {
     return $(`id=com.saucelabs.mydemoapp.android:id/username${position}TV`);
   }
-
 
   async waitForScreen() {
     await this.usernameField.waitForDisplayed();
@@ -39,6 +44,10 @@ class LoginScreen {
 
   async enterPassword(password: string) {
     await this.passwordField.setValue(password);
+  }
+
+  async focusPasswordField() {
+    await this.passwordField.click();
   }
 
   async submit() {

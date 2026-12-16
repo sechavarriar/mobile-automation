@@ -1,9 +1,21 @@
 export const APP_ID = 'com.saucelabs.mydemoapp.android';
 
-const RUNNING_IN_BACKGROUND = 3;
+// queryAppState: 2 = running in background (suspended), 3 = running in background, 4 = running in foreground
+export const BACKGROUND_STATES: readonly number[] = [2, 3];
+export const FOREGROUND_STATE = 4;
+
+export async function appState() {
+  return driver.queryAppState(APP_ID);
+}
+
+async function waitUntilInBackground() {
+  await driver.waitUntil(async () => BACKGROUND_STATES.includes(await appState()), {
+    timeoutMsg: 'app did not move to the background',
+  });
+}
 
 export async function sendToBackgroundAndReturn() {
   await driver.execute('mobile: backgroundApp', { seconds: -1 });
-  await driver.waitUntil(async () => (await driver.queryAppState(APP_ID)) === RUNNING_IN_BACKGROUND);
+  await waitUntilInBackground();
   await driver.activateApp(APP_ID);
 }

@@ -67,6 +67,8 @@ If two sources contradict each other, write it down and let the user decide.
 - Text that the user reads on screen is quoted literally: `Then I should see the message "Sorry this user has been locked out."`
 - Every feature starts with a short user story (As a / I want / So that).
 - A non-technical reader must understand every scenario without asking.
+- One behavior per scenario: one `When` and one `Then` block. Everything that happens before the behavior under test is a `Given` ("Given I am logged in as a standard user").
+- Steps that repeat the same persona pattern use a Cucumber parameter type instead of repeating the regular expression.
 - Tags: the case id from the test design (`@LOG-03`), `@smoke` for the critical path, `@regression` for every scenario, `@negative` for negative scenarios. A scenario is not removed from `@smoke` because it fails.
 
 ## 7. Assertions
@@ -76,6 +78,8 @@ If two sources contradict each other, write it down and let the user decide.
 - A negative scenario checks the message **and** that the result did not happen (for example, the menu still offers Log In).
 - When the same element can show different messages, assert the exact text, not only that it is displayed.
 - One expected outcome per scenario. Never "A or B": assert only what the requirement needs.
+- When the exact value is known, assert it (or its length, for masked fields). "Not empty" is not enough.
+- A negative assertion ("is not shown", `not.toBeDisplayed`) must also prove that the app is still running and on the expected screen or state; otherwise it passes when the app crashes.
 - Every new assertion is proven to fail at least once: change the expected value, run, and confirm the failure before restoring it.
 
 ## 8. Test independence

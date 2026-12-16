@@ -17,6 +17,7 @@ export const config: WebdriverIO.Config = {
       'appium:appWaitActivity': 'com.saucelabs.mydemoapp.android.view.activities.*',
       'appium:autoGrantPermissions': true,
       'appium:newCommandTimeout': 240,
+      'appium:noReset': false,
     },
   ],
 
