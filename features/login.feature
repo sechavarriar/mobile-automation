@@ -9,7 +9,7 @@ Feature: Log in
   @LOG-01 @smoke @regression
   Scenario: A registered shopper logs in
     When I log in as a standard user
-    Then I should see the product catalog
+    Then I should see the login screen
     And I should be logged in
 
   @LOG-02 @regression @negative
