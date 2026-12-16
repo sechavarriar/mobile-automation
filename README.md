@@ -1,0 +1,116 @@
+# Mobile automation: My Demo App (Android)
+
+[![Android tests](https://github.com/sechavarriar/mobile-automation/actions/workflows/android-tests.yml/badge.svg)](https://github.com/sechavarriar/mobile-automation/actions/workflows/android-tests.yml)
+
+End-to-end tests for [Sauce Labs My Demo App](https://github.com/saucelabs/my-demo-app-android) 2.3.0 on Android, written in plain-language Gherkin and run on an emulator in GitHub Actions on every pull request.
+
+**Stack:** WebdriverIO 10 · Appium 3 (UiAutomator2) · Cucumber · TypeScript · GitHub Actions
+
+## What this project shows
+
+- **Readable scenarios.** Every scenario can be read by someone who is not technical: one behavior, one `When`, one `Then`, and outcomes written as "should".
+- **Test design before code.** Each case comes from a reviewed matrix in [`docs/test-design/`](docs/test-design/login.md), with its technique, its expected value and where that value comes from (the app text or the platform behavior, never a guess).
+- **Reliable runs.** Every scenario starts from a clean app, the waits are explicit, and every assertion was made to fail once to prove that it can catch a real failure.
+- **CI on a real emulator.** Android 14 runs on GitHub's Linux runners with hardware acceleration. When a test fails, the run keeps a screenshot, the Android log and the Appium log.
+- **AI with a human in charge.** Claude Code skills design the cases and write the tests, and a read-only agent reviews them. All of them follow written rules, and a person approves each test design before any code is written ([details](#ai-assisted-workflow)).
+
+## Coverage
+
+| Area | Scenarios | Includes |
+|---|---|---|
+| Login | 11 | Valid and locked out users, log out, empty fields, password masking, keyboard, Back button, leaving and coming back to the app, autofill from the user list |
+
+Tags: `@smoke` is the critical path (log in, log out), `@regression` is every scenario, `@negative` marks rejected logins, and each scenario also has its case id (`@LOG-03`).
+
+## Project structure
+
+```
+features/          Gherkin scenarios, one file per screen or flow
+steps/             Step definitions: they translate Gherkin into calls to the screens
+screens/           Screen Objects: selectors and actions for each screen, no assertions
+support/           Hooks (clean app before each scenario), test users, parameter types
+docs/test-design/  Approved test case matrices
+.claude/           QA rules, skills and agent for the AI-assisted workflow
+.github/workflows/ CI pipeline
+wdio.conf.ts       WebdriverIO, Appium and Cucumber configuration
+```
+
+## Run locally
+
+**Requirements**
+
+- Node.js 24
+- JDK 17
+- Android SDK with an emulator. The project uses API 34 (`google_apis`, x86_64, Pixel 6 profile) with **4 GB of RAM**. With 2 GB the emulator became unstable during long runs.
+- The [APK](https://github.com/saucelabs/my-demo-app-android/releases/download/2.3.0/mda-2.3.0-27.apk) saved as `apps/mda-2.3.0-27.apk`. It is not committed to the repository.
+
+Appium and the UiAutomator2 driver are project dependencies, so `npm ci` installs them at the versions the CI uses. You do not need a global Appium.
+
+**Steps**
+
+1. Start the emulator. The configuration expects it at `emulator-5554`, the first emulator that starts.
+2. Install and run:
+
+```bash
+npm ci
+npm run test:smoke
+```
+
+| Command | Runs |
+|---|---|
+| `npm test` | Every scenario |
+| `npm run test:smoke` | The critical path, in about 30 seconds |
+| `npm test -- --cucumberOpts.tags="@LOG-02 or @LOG-05"` | Any tag expression |
+| `npm run typecheck` | The TypeScript compiler, without running tests |
+
+When a step fails, the screenshot and logs are saved in `reports/`.
+
+## Continuous integration
+
+The workflow [`android-tests.yml`](.github/workflows/android-tests.yml) installs the project, type-checks it, downloads the APK, starts an Android 14 emulator and runs the tests.
+
+| Trigger | Tests |
+|---|---|
+| Pull request or push to `main` | `@smoke` |
+| Every night at 07:00 UTC | `@regression` |
+| Manual (**Run workflow**) | Any Cucumber tag expression, for example `@LOG-02 or @LOG-05` |
+
+- **Protected `main`.** Changes reach `main` only through a pull request, after the test job passes.
+- **Evidence on failure.** A screenshot of the failed step, the Android log (logcat) and the Appium log are uploaded as the `test-evidence` artifact and kept for 7 days.
+- **Supply chain.** The APK is verified against its SHA-256 checksum before it is installed. The third-party emulator action is pinned to a commit SHA, and the official GitHub actions are pinned to a major version.
+- **No script injection.** The manual tag expression reaches the shell through an environment variable, never pasted into the command.
+
+## AI-assisted workflow
+
+The [`.claude/`](.claude/) folder holds the rules and tools used with Claude Code to grow coverage. The tests and the CI do not depend on it.
+
+| Piece | Role |
+|---|---|
+| [`qa-rules.md`](.claude/qa-rules.md) | The single reference: where expected values may come from, selector rules, waits, Gherkin style, assertion strength and security |
+| [`design-test-cases`](.claude/skills/design-test-cases/SKILL.md) skill | Explores a screen and proposes a test case matrix with evidence. It writes no code and waits for approval |
+| [`write-tests`](.claude/skills/write-tests/SKILL.md) skill | Implements only the approved cases, never guesses a selector, and proves that each new assertion can fail |
+| [`test-reviewer`](.claude/agents/test-reviewer.md) agent | A read-only review against the rules and the approved design. The login tests went through three review rounds before merge |
+
+**Key rule:** a failing test never gets its expected value changed so that it turns green. Either the test is wrong, and the evidence shows it, or the app is wrong, and it becomes a finding.
+
+## Findings
+
+Accessibility and UX issues found while designing the tests. They are reported here instead of being hidden in the tests.
+
+| Id | Finding |
+|---|---|
+| A11Y-01 | The username and password fields have no accessible name. A screen reader announces them only as "edit box" |
+| A11Y-02 | The "Products" title has the content description "title", which replaces the visible text for screen readers, and it is not marked as a heading |
+| A11Y-03 | The login error messages are not announced when they appear (`live-region` is off) |
+| A11Y-04 | The Login button is announced as "Tap to login with given credentials" instead of its visible name, "Login" |
+| A11Y-05 | Every user in the login list is announced as "Tap to use this username for login", so a screen reader user cannot tell which user they pick, or that alice is locked out |
+| A11Y-06 | The app is locked to portrait, against WCAG 2.1 SC 1.3.4 (Orientation) |
+| A11Y-07 | The "Login" title is not marked as a heading, so it cannot be reached with heading navigation |
+| OBS-01 | Login accepts any username and password except the locked out user, although the screen suggests that only the listed users are valid. Treated as a known limitation of the demo app |
+| OBS-02 | The locked out message appears under the password field, so the user may think the password is wrong when the problem is the account |
+| OBS-03 | With both fields empty, only "Username is required" appears. The user learns about the missing password only on a second attempt |
+
+## Roadmap
+
+- Catalog, product detail, cart and checkout flows
+- HTML test report published from CI
