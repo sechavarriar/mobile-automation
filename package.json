@@ -4,7 +4,8 @@
   "description": "Mobile test automation for Sauce Labs My Demo App (Android) with WebdriverIO, Appium and Cucumber",
   "scripts": {
     "test": "wdio run ./wdio.conf.ts",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test:smoke": "wdio run ./wdio.conf.ts --cucumberOpts.tags=@smoke"
   },
   "keywords": [],
   "author": "",
