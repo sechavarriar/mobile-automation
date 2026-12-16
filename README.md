@@ -101,7 +101,7 @@ The [`.claude/`](.claude/) folder holds the rules and tools used with Claude Cod
 | Piece | Role |
 |---|---|
 | [`qa-rules.md`](.claude/qa-rules.md) | The single reference: where expected values may come from, selector rules, waits, Gherkin style, assertion strength and security |
-| [`design-test-cases`](.claude/skills/design-test-cases/SKILL.md) skill | Explores a screen and proposes a test case matrix with evidence. It writes no code and waits for approval |
+| [`design-test-cases`](.claude/skills/design-test-cases/SKILL.md) skill | Reads the screen on the emulator with read-only `adb` commands (the person drives the app) and proposes a test case matrix with evidence. It writes no code and waits for approval |
 | [`write-tests`](.claude/skills/write-tests/SKILL.md) skill | Implements only the approved cases, never guesses a selector, and proves that each new assertion can fail |
 | [`test-reviewer`](.claude/agents/test-reviewer.md) agent | A read-only review against the rules and the approved design. The login tests went through three review rounds before merge |
 
