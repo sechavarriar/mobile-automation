@@ -31,12 +31,12 @@ Feature: Browse the catalog
   @CAT-05 @regression
   Scenario: The chosen order is kept after looking at a product
     Given I have sorted the catalog by "Price - Ascending"
-    And I am looking at the first product
+    And I am looking at the first product, "Sauce Labs Onesie"
     When I press the phone's Back button
     Then I should see the product catalog
     And the first product should be "Sauce Labs Onesie" at "$ 7.99"
 
-  @CAT-06 @smoke @regression
+  @CAT-06 @regression
   Scenario: A shopper opens a product from the catalog
     When I open the first product
     Then I should see the details of "Sauce Labs Backpack" at "$ 29.99"

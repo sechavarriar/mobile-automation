@@ -7,9 +7,13 @@ Given('I have sorted the catalog by {sortOrder}', async (order: SortOrder) => {
   await ProductsScreen.sortBy(order);
 });
 
-Given('I am looking at the {ordinal} product', async (index: number) => {
+// Waits for the expected product in that place before tapping, so the tap does not land on a card
+// from before the re-sort, and checks that this product is the one that opened
+Given('I am looking at the {ordinal} product, {string}', async (index: number, name: string) => {
+  await expect(ProductsScreen.productName(index)).toHaveText(name);
   await ProductsScreen.openProduct(index);
   await ProductDetailScreen.waitForScreen();
+  await expect(ProductDetailScreen.productName).toHaveText(name);
 });
 
 // The Before hook already launches the app; this step only confirms that the catalog is shown
