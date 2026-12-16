@@ -3,7 +3,8 @@
   "version": "1.0.0",
   "description": "Mobile test automation for Sauce Labs My Demo App (Android) with WebdriverIO, Appium and Cucumber",
   "scripts": {
-    "test": "wdio run ./wdio.conf.ts"
+    "test": "wdio run ./wdio.conf.ts",
+    "typecheck": "tsc --noEmit"
   },
   "keywords": [],
   "author": "",
