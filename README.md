@@ -29,11 +29,14 @@ Tags: `@smoke` is the critical path (log in, log out), `@regression` is every sc
 features/          Gherkin scenarios, one file per screen or flow
 steps/             Step definitions: they translate Gherkin into calls to the screens
 screens/           Screen Objects: selectors and actions for each screen, no assertions
-support/           Hooks (clean app before each scenario), test users, parameter types
+support/           Hooks (clean app before each scenario), app helpers, test users, parameter types
 docs/test-design/  Approved test case matrices
 .claude/           QA rules, skills and agent for the AI-assisted workflow
 .github/workflows/ CI pipeline
+.vscode/           Links the Cucumber extension to the step definitions
 wdio.conf.ts       WebdriverIO, Appium and Cucumber configuration
+eslint.config.mjs  ESLint with type-aware rules
+.prettierrc.json   Prettier code style
 ```
 
 ## Run locally
