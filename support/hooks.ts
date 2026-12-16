@@ -1,6 +1,5 @@
 import { Before } from '@wdio/cucumber-framework';
-
-const APP_ID = 'com.saucelabs.mydemoapp.android';
+import { APP_ID } from './app.js';
 
 Before(async () => {
   await driver.execute('mobile: clearApp', { appId: APP_ID });

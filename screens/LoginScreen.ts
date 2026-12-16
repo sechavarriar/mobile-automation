@@ -1,5 +1,9 @@
 class LoginScreen {
-    
+
+  get title() {
+    return $('id=com.saucelabs.mydemoapp.android:id/loginTV');
+  }
+
   get usernameField() {
     return $('id=com.saucelabs.mydemoapp.android:id/nameET');
   }
@@ -12,16 +16,43 @@ class LoginScreen {
     return $('id=com.saucelabs.mydemoapp.android:id/loginBtn');
   }
 
+  get usernameError() {
+    return $('id=com.saucelabs.mydemoapp.android:id/nameErrorTV');
+  }
+
   get passwordError() {
     return $('id=com.saucelabs.mydemoapp.android:id/passwordErrorTV');
   }
 
+  listedUsername(position: number) {
+    return $(`id=com.saucelabs.mydemoapp.android:id/username${position}TV`);
+  }
+
+
+  async waitForScreen() {
+    await this.usernameField.waitForDisplayed();
+  }
+
+  async enterUsername(username: string) {
+    await this.usernameField.setValue(username);
+  }
+
+  async enterPassword(password: string) {
+    await this.passwordField.setValue(password);
+  }
+
+  async submit() {
+    await this.loginButton.click();
+  }
 
   async login(username: string, password: string) {
-    await this.usernameField.waitForDisplayed();
-    await this.usernameField.setValue(username);
-    await this.passwordField.setValue(password);
-    await this.loginButton.click();
+    await this.enterUsername(username);
+    await this.enterPassword(password);
+    await this.submit();
+  }
+
+  async pickListedUser(position: number) {
+    await this.listedUsername(position).click();
   }
 }
 

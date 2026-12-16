@@ -18,7 +18,7 @@ If two sources contradict each other, write it down and let the user decide.
 
 - Never change an expected value to make a test pass.
 - Never hide a failure: no skipped steps, no `try/catch` that swallows errors, no optional assertions, no retries on assertion failures.
-- A behavior that the app cannot meet by design is documented in the README as a finding (section 9), not automated as a test that always fails. Example: login accepts any credentials, so no test asserts that wrong credentials are rejected.
+- A behavior that the app cannot meet by design is documented in the README as a finding (section 9), not automated as a test that always fails. Example: login accepts any credentials except the locked out user, so no test asserts that wrong credentials are rejected.
 - An expected value changes only if it is shown, with the source, that it was misread, and the user approves.
 
 ## 3. Layers
@@ -67,6 +67,7 @@ If two sources contradict each other, write it down and let the user decide.
 - Text that the user reads on screen is quoted literally: `Then I should see the message "Sorry this user has been locked out."`
 - Every feature starts with a short user story (As a / I want / So that).
 - A non-technical reader must understand every scenario without asking.
+- Tags: the case id from the test design (`@LOG-03`), `@smoke` for the critical path, `@regression` for every scenario, `@negative` for negative scenarios. A scenario is not removed from `@smoke` because it fails.
 
 ## 7. Assertions
 
@@ -74,6 +75,7 @@ If two sources contradict each other, write it down and let the user decide.
 - Login success is the product catalog **and** the Log Out option in the menu. The catalog alone is not enough, because the app also starts there.
 - A negative scenario checks the message **and** that the result did not happen (for example, the menu still offers Log In).
 - When the same element can show different messages, assert the exact text, not only that it is displayed.
+- One expected outcome per scenario. Never "A or B": assert only what the requirement needs.
 - Every new assertion is proven to fail at least once: change the expected value, run, and confirm the failure before restoring it.
 
 ## 8. Test independence
@@ -90,8 +92,14 @@ Accessibility and UX findings go to the README with an id. Current findings:
 |---|---|---|
 | A11Y-01 | Username and password fields have no `content-desc`, and their visible labels are separate text views, so a screen reader announces them only as "edit box" | `PLATFORM` |
 | A11Y-02 | The "Products" title has `content-desc` "title", which overrides the visible text for screen readers, and it is not marked as a heading | `PLATFORM` |
-| A11Y-03 | The login error message is not announced when it appears (`live-region` 0) | `PLATFORM` |
-| OBS-01 | Login accepts any username and password, while the screen implies that only the listed users are valid. Treated as a known limitation of the demo app | `APP_TEXT` |
+| A11Y-03 | The login error messages (`nameErrorTV`, `passwordErrorTV`) are not announced when they appear (`live-region` 0) | `PLATFORM` |
+| A11Y-04 | The Login button shows "Login" but its `content-desc` is "Tap to login with given credentials", which replaces the visible name for screen readers and is phrased as an instruction | `PLATFORM` |
+| A11Y-05 | The listed usernames on the login screen have `content-desc` "Tap to use this username for login" (and "Visual User Login"), which replaces the visible email: a screen reader user cannot tell which user they pick or that alice is locked out | `PLATFORM` |
+| A11Y-06 | The app is locked to portrait. WCAG 2.1 SC 1.3.4 (Orientation) asks content not to be restricted to one orientation unless essential; users with a device mounted in landscape cannot use it | `PLATFORM` |
+| A11Y-07 | The "Login" screen title (`loginTV`) is not marked as a heading (`heading="false"`), so screen reader users cannot jump to it with heading navigation | `PLATFORM` |
+| OBS-01 | Login accepts any username and password, except the locked out user, while the screen implies that only the listed users are valid. Treated as a known limitation of the demo app | `APP_TEXT` |
+| OBS-02 | The locked out message is shown in the password error view (`passwordErrorTV`), although the problem is the account, not the password. A user may think the password is wrong | `APP_TEXT` |
+| OBS-03 | With both login fields empty only "Username is required" appears; the shopper learns about the missing password only on a second attempt | `PLATFORM` |
 
 Before reporting a finding, rule out your own actions: reproduce it from a clean app state.
 
