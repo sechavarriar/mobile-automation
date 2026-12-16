@@ -20,8 +20,9 @@ End-to-end tests for [Sauce Labs My Demo App](https://github.com/saucelabs/my-de
 | Area | Scenarios | Includes |
 |---|---|---|
 | Login | 11 | Valid and locked out users, log out, empty fields, password masking, keyboard, Back button, leaving and coming back to the app, autofill from the user list |
+| Catalog | 7 | Default order, sorting by name and by price, order kept after viewing a product, opening a product, rating a product |
 
-Tags: `@smoke` is the critical path (log in, log out), `@regression` is every scenario, `@negative` marks rejected logins, and each scenario also has its case id (`@LOG-03`).
+Tags: `@smoke` is the critical path, kept to one scenario (a registered shopper logs in) so that pull request checks stay short; `@regression` is every scenario, `@negative` marks rejected logins, and each scenario also has its case id (`@LOG-03`, `@CAT-02`).
 
 ## Project structure
 
@@ -149,5 +150,5 @@ Expected outcomes that come from the team's own judgment, not from something the
 
 ## Roadmap
 
-- Catalog, product detail, cart and checkout flows
+- Product detail, cart and checkout flows
 - HTML test report published from CI

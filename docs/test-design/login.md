@@ -37,7 +37,7 @@ Changes approved by the user on 2026-12-15: LOG-01 and LOG-02 receive ids (they 
 
 Further changes approved by the user on 2026-12-15: LOG-06 asserts that the app moves to the background (replaces the "login form not shown" and "still running" checks); LOG-11 checks only the autofill.
 
-Change by the user on 2026-12-16: LOG-04 no longer has @smoke, to keep the CI smoke run short (smoke is LOG-01 and CAT-06).
+Change by the user on 2026-12-16: @smoke is only on LOG-01, the single smoke scenario of the project, to keep the CI checks short. LOG-04 and every catalog case are @regression only.
 
 | ID | Scenario | Technique | Persona / data | Expected outcome | Assertions | Source | Evidence | Tags | Status |
 |---|---|---|---|---|---|---|---|---|---|
