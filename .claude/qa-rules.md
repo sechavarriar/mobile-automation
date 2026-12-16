@@ -37,7 +37,7 @@ If two sources contradict each other, write it down and let the user decide.
 
 ## 4. Selectors
 
-1. A selector must match exactly one element. Check it with the Appium Inspector search before using it.
+1. A selector must match exactly one element. Check it with the Appium Inspector search before using it. Exception: a list whose items repeat the same `resource-id` may be indexed (`$$('id=...')[i]`) only to reach an item by its place in the list: in cases that assert the order, or that act on "the first product" (see the catalog product row below).
 2. Use the accessibility id (`~value`) when `content-desc` is a stable identifier.
 3. When `content-desc` is a phrase for users (read aloud by TalkBack), or is missing, or is generic, use a unique `resource-id`.
 4. Android system dialogs use system ids: `android:id/button1` (positive), `android:id/button2` (negative).
@@ -48,8 +48,9 @@ If two sources contradict each other, write it down and let the user decide.
 | Log In menu option | `~Login Menu Item` | `content-desc` is an identifier; the `resource-id` `itemTV` is shared by every menu row |
 | Menu button | `id=com.saucelabs.mydemoapp.android:id/menuIV` | `content-desc` "View menu" is a user-facing phrase |
 | Login button | `id=com.saucelabs.mydemoapp.android:id/loginBtn` | `content-desc` "Tap to login with given credentials" is a user-facing phrase |
-| Products title | `id=com.saucelabs.mydemoapp.android:id/productTV` | `content-desc` "title" is generic and not unique across screens |
+| Products title | `id=com.saucelabs.mydemoapp.android:id/productTV` | `content-desc` "title" is generic and not unique across screens. The `resource-id` is also the product name on the product detail, so the catalog is identified by `productTV` **with the text "Products"** |
 | Logout confirmation | `id=android:id/button1` | Standard Android dialog |
+| Catalog product name, price, image, stars | `$$('id=com.saucelabs.mydemoapp.android:id/titleTV')[i]` (also `priceTV`, `productIV`, `start1IV`..`start5IV`) | Every product card repeats the same ids and the cases assert the catalog order. The card has no `resource-id`, so the lists are read separately: valid only with the list scrolled to the top |
 
 ## 5. Waits
 
@@ -102,9 +103,16 @@ Accessibility and UX findings go to the README with an id. Current findings:
 | A11Y-05 | The listed usernames on the login screen have `content-desc` "Tap to use this username for login" (and "Visual User Login"), which replaces the visible email: a screen reader user cannot tell which user they pick or that alice is locked out | `PLATFORM` |
 | A11Y-06 | The app is locked to portrait. WCAG 2.1 SC 1.3.4 (Orientation) asks content not to be restricted to one orientation unless essential; users with a device mounted in landscape cannot use it | `PLATFORM` |
 | A11Y-07 | The "Login" screen title (`loginTV`) is not marked as a heading (`heading="false"`), so screen reader users cannot jump to it with heading navigation | `PLATFORM` |
+| A11Y-08 | In the catalog, product name and price have `content-desc` "Product Title" and "Product Price", and the image "Product Image", the same for every product. The `content-desc` overrides the visible text, so a screen reader announces "Product Title" instead of the product name and cannot tell products apart | `PLATFORM` |
+| A11Y-09 | The catalog rating stars have no `content-desc` (`NAF="true"`) and their state is not exposed (`selected="false"` before and after rating): a screen reader user cannot tell what a star does or what the current rating is | `PLATFORM` |
+| A11Y-10 | The sort button's `content-desc` "Shows current sorting order and displays available sorting options" promises the current order but never changes; the order is only shown by the icon. It is also a long description instead of a short name | `PLATFORM` |
+| A11Y-11 | In the sort dialog the selected option is not exposed (`selected` and `checked` are `false` on every option); the selection is a separate tick image, so a screen reader does not announce which order is active | `PLATFORM` |
+| A11Y-12 | The cart button's `content-desc` "View cart" does not include the item count; the count is a separate text view without context | `PLATFORM` |
 | OBS-01 | Login accepts any username and password, except the locked out user, while the screen implies that only the listed users are valid. Treated as a known limitation of the demo app | `APP_TEXT` |
 | OBS-02 | The locked out message is shown in the password error view (`passwordErrorTV`), although the problem is the account, not the password. A user may think the password is wrong | `APP_TEXT` |
 | OBS-03 | With both login fields empty only "Username is required" appears; the shopper learns about the missing password only on a second attempt | `PLATFORM` |
+| OBS-04 | In the catalog, tapping a product's name does nothing; only the image opens the product. Shoppers commonly tap the name | `PLATFORM` |
+| OBS-05 | The "Test.allTheThings() T-Shirt" products are shown with photos of long-sleeve sweatshirts, so the picture contradicts the product name | `APP_TEXT` |
 
 Before reporting a finding, rule out your own actions: reproduce it from a clean app state.
 
