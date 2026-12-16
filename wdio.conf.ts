@@ -1,3 +1,4 @@
+import fs from 'node:fs';
 import path from 'node:path';
 
 export const config: WebdriverIO.Config = {
@@ -27,9 +28,6 @@ export const config: WebdriverIO.Config = {
   connectionRetryTimeout: 120000,
   connectionRetryCount: 3,
 
-  // Appium starts and stops automatically, local only
-  services: [['appium', { args: { address: '127.0.0.1' } }]],
-
   // Cucumber
   framework: 'cucumber',
   reporters: ['spec'],
@@ -37,4 +35,24 @@ export const config: WebdriverIO.Config = {
     require: ['./steps/**/*.ts', './support/**/*.ts'],
     timeout: 60000,
   },
+
+  // Evidence: create the folders once, before any test runs
+  onPrepare: () => {
+    fs.mkdirSync('./reports/screenshots', { recursive: true });
+    fs.mkdirSync('./reports/logs', { recursive: true });
+  },
+
+  // Evidence: when a step fails, save what the screen showed and the Android log
+  afterStep: async (step, scenario, result) => {
+    if (result.passed) return;
+
+    const name = `${scenario.name}-${step.text}`.replace(/[^a-z0-9]+/gi, '-').slice(0, 100);
+    await browser.saveScreenshot(`./reports/screenshots/${name}.png`);
+
+    const logcat = await driver.getLogs('logcat');
+    fs.writeFileSync(`./reports/logs/${name}-logcat.json`, JSON.stringify(logcat, null, 2));
+  },
+
+  // Appium starts and stops automatically, local only. Its log goes to reports/logs
+  services: [['appium', { args: { address: '127.0.0.1' }, logPath: './reports/logs' }]],
 };
