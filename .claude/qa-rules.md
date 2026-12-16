@@ -69,6 +69,7 @@ If two sources contradict each other, write it down and let the user decide.
 - A non-technical reader must understand every scenario without asking.
 - One behavior per scenario: one `When` and one `Then` block. Everything that happens before the behavior under test is a `Given` ("Given I am logged in as a standard user").
 - Steps that repeat the same persona pattern use a Cucumber parameter type instead of repeating the regular expression.
+- Parameter type regexps are literal (`/standard|locked out/`), never computed at runtime, so the VS Code Cucumber extension can resolve the steps. Keep them in sync with `support/users.ts`.
 - Tags: the case id from the test design (`@LOG-03`), `@smoke` for the critical path, `@regression` for every scenario, `@negative` for negative scenarios. A scenario is not removed from `@smoke` because it fails.
 
 ## 7. Assertions

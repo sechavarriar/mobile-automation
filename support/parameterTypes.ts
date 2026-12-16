@@ -1,5 +1,5 @@
 import { defineParameterType } from '@wdio/cucumber-framework';
-import { users, type UserType } from './users.js';
+import type { UserType } from './users.js';
 import type { LoginField } from '../screens/LoginScreen.js';
 
 // Literal on purpose: the VS Code Cucumber extension cannot evaluate computed regexps.
