@@ -120,9 +120,27 @@ Accessibility and UX issues found while designing the tests. They are reported h
 | A11Y-05 | Every user in the login list is announced as "Tap to use this username for login", so a screen reader user cannot tell which user they pick, or that alice is locked out |
 | A11Y-06 | The app is locked to portrait, against WCAG 2.1 SC 1.3.4 (Orientation) |
 | A11Y-07 | The "Login" title is not marked as a heading, so it cannot be reached with heading navigation |
+| A11Y-08 | In the catalog, every product name is announced as "Product Title" and every price as "Product Price", so a screen reader user cannot tell products apart |
+| A11Y-09 | The rating stars have no accessible name and do not expose the current rating |
+| A11Y-10 | The sort button is announced as "Shows current sorting order and displays available sorting options", but it never says which order is active |
+| A11Y-11 | The sort dialog does not expose which option is selected; the selection is only a tick image |
+| A11Y-12 | The cart button is announced as "View cart" without the number of items in it |
 | OBS-01 | Login accepts any username and password except the locked out user, although the screen suggests that only the listed users are valid. Treated as a known limitation of the demo app |
 | OBS-02 | The locked out message appears under the password field, so the user may think the password is wrong when the problem is the account |
 | OBS-03 | With both fields empty, only "Username is required" appears. The user learns about the missing password only on a second attempt |
+| OBS-04 | In the catalog, tapping a product's name does nothing; only the image opens the product |
+| OBS-05 | The "Test.allTheThings() T-Shirt" products are shown with photos of long-sleeve sweatshirts |
+
+## Assumptions
+
+Expected outcomes that come from the team's own judgment, not from something the app states (source `ASSUMPTION` in the test design). Each one was approved by the user.
+
+| Case | Assumption | Approved |
+|---|---|---|
+| LOG-03 | After a refused login, the standard user can still log in normally in the same session | 2026-12-15 |
+| LOG-04 | The logged out state is shown by the menu: Log In is offered and Log Out is not | 2026-12-15 |
+| LOG-09, LOG-10 | A login with an empty username or password is refused | 2026-12-15 |
+| CAT-06 | Tapping a product's image in the catalog opens that product's detail | 2026-12-16 |
 
 ## Tooling notes
 

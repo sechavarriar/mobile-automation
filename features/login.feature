@@ -25,7 +25,7 @@ Feature: Log in
     Then I should see the product catalog
     And I should be logged in
 
-  @LOG-04 @smoke @regression
+  @LOG-04 @regression
   Scenario: A logged in shopper logs out
     Given I am logged in as a standard user
     When I log out
