@@ -5,11 +5,21 @@ on:
     branches: [main]
   pull_request:
     branches: [main]
-
+  schedule:
+    - cron: '0 7 * * *'
+  workflow_dispatch:
+    inputs:
+      tags:
+        description: 'Cucumber tag expression, for example "@LOG-02 or @LOG-05" or "@regression and not @smoke"'
+        type: string
+        default: '@smoke'
+        
 jobs:
-  smoke:
+  tests:
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    env:
+      TAGS: ${{ github.event_name == 'schedule' && '@regression' || inputs.tags || '@smoke' }}
 
     steps:
       - name: Check out the code
@@ -48,7 +58,7 @@ jobs:
           curl -fsSL -o apps/mda-2.3.0-27.apk "$APK_URL"
           echo "$APK_SHA256  apps/mda-2.3.0-27.apk" | sha256sum -c -
 
-      - name: Run smoke tests on the emulator
+      - name: Run tests on the emulator
         uses: ReactiveCircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2.38.0
         with:
           api-level: 34
@@ -58,7 +68,7 @@ jobs:
           ram-size: 4096M
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
-          script: npm run test:smoke
+          script: npm test -- --cucumberOpts.tags="$TAGS"
 
       - name: Upload evidence
         if: failure()

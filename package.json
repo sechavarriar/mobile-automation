@@ -5,7 +5,8 @@
   "scripts": {
     "test": "wdio run ./wdio.conf.ts",
     "typecheck": "tsc --noEmit",
-    "test:smoke": "wdio run ./wdio.conf.ts --cucumberOpts.tags=@smoke"
+    "test:smoke": "wdio run ./wdio.conf.ts --cucumberOpts.tags=@smoke",
+    "test:regression": "wdio run ./wdio.conf.ts --cucumberOpts.tags=@regression"
   },
   "keywords": [],
   "author": "",
