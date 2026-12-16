@@ -5,13 +5,17 @@
   "scripts": {
     "test": "wdio run ./wdio.conf.ts",
     "typecheck": "tsc --noEmit",
-    "test:smoke": "wdio run ./wdio.conf.ts --cucumberOpts.tags=@smoke"
+    "test:smoke": "wdio run ./wdio.conf.ts --cucumberOpts.tags=@smoke",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "type": "module",
   "devDependencies": {
+    "@eslint/js": "^10.0.1",
     "@types/node": "^24.19.5",
     "@wdio/appium-service": "^10.1.1",
     "@wdio/cli": "^10.1.0",
@@ -21,7 +25,13 @@
     "@wdio/spec-reporter": "^10.1.0",
     "appium": "^3.9.1",
     "appium-uiautomator2-driver": "^8.7.3",
+    "eslint": "^10.17.0",
+    "eslint-config-prettier": "^10.2.0",
+    "eslint-plugin-wdio": "^10.1.0",
+    "globals": "^17.15.0",
+    "prettier": "^3.10.3",
     "tsx": "^4.23.16",
-    "typescript": "^7.0.2"
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.76.0"
   }
 }

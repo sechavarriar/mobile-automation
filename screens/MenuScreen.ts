@@ -1,5 +1,4 @@
 class MenuScreen {
-
   get menuButton() {
     return $('id=com.saucelabs.mydemoapp.android:id/menuIV');
   }
