@@ -1,7 +1,6 @@
 export type LoginField = 'username' | 'password';
 
 class LoginScreen {
-
   get title() {
     return $('id=com.saucelabs.mydemoapp.android:id/loginTV');
   }

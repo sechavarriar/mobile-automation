@@ -1,0 +1,7 @@
+node_modules/
+reports/
+apps/
+package-lock.json
+
+# Markdown tables are kept unpadded so that a one-cell edit stays a one-line diff
+*.md

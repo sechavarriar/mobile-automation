@@ -4,13 +4,14 @@
 
 End-to-end tests for [Sauce Labs My Demo App](https://github.com/saucelabs/my-demo-app-android) 2.3.0 on Android, written in plain-language Gherkin and run on an emulator in GitHub Actions on every pull request.
 
-**Stack:** WebdriverIO 10 · Appium 3 (UiAutomator2) · Cucumber · TypeScript · GitHub Actions
+**Stack:** WebdriverIO 10 · Appium 3 (UiAutomator2) · Cucumber · TypeScript · ESLint · Prettier · GitHub Actions
 
 ## What this project shows
 
 - **Readable scenarios.** Every scenario can be read by someone who is not technical: one behavior, one `When`, one `Then`, and outcomes written as "should".
 - **Test design before code.** Each case comes from a reviewed matrix in [`docs/test-design/`](docs/test-design/login.md), with its technique, its expected value and where that value comes from (the app text or the platform behavior, never a guess).
 - **Reliable runs.** Every scenario starts from a clean app, the waits are explicit, and every assertion was made to fail once to prove that it can catch a real failure.
+- **Static checks before any device.** ESLint reads the TypeScript types, so it fails on a missing `await`, the most common cause of flaky WebdriverIO tests. Prettier keeps one code style, whoever writes the code, people or AI skills.
 - **CI on a real emulator.** Android 14 runs on GitHub's Linux runners with hardware acceleration. When a test fails, the run keeps a screenshot, the Android log and the Appium log.
 - **AI with a human in charge.** Claude Code skills design the cases and write the tests, and a read-only agent reviews them. All of them follow written rules, and a person approves each test design before any code is written ([details](#ai-assisted-workflow)).
 
@@ -62,12 +63,22 @@ npm run test:smoke
 | `npm run test:smoke` | The critical path, in about 30 seconds |
 | `npm test -- --cucumberOpts.tags="@LOG-02 or @LOG-05"` | Any tag expression |
 | `npm run typecheck` | The TypeScript compiler, without running tests |
+| `npm run lint` | ESLint, with type-aware rules |
+| `npm run format` | Prettier: formats the code |
+| `npm run format:check` | Prettier: only checks the format, as the CI does |
 
 When a step fails, the screenshot and logs are saved in `reports/`.
 
 ## Continuous integration
 
-The workflow [`android-tests.yml`](.github/workflows/android-tests.yml) installs the project, type-checks it, downloads the APK, starts an Android 14 emulator and runs the tests.
+The workflow [`android-tests.yml`](.github/workflows/android-tests.yml) has two jobs:
+
+| Job | What it does | Time |
+|---|---|---|
+| `static-checks` | Type-check, lint and format check. No device needed | Under a minute |
+| `tests` | Downloads the APK, starts an Android 14 emulator and runs the tests. It starts only if `static-checks` passed | About 3 minutes |
+
+Which tests run depends on the trigger:
 
 | Trigger | Tests |
 |---|---|
@@ -75,7 +86,7 @@ The workflow [`android-tests.yml`](.github/workflows/android-tests.yml) installs
 | Every night at 07:00 UTC | `@regression` |
 | Manual (**Run workflow**) | Any Cucumber tag expression, for example `@LOG-02 or @LOG-05` |
 
-- **Protected `main`.** Changes reach `main` only through a pull request, after the test job passes.
+- **Protected `main`.** Changes reach `main` only through a pull request, after both jobs pass.
 - **Evidence on failure.** A screenshot of the failed step, the Android log (logcat) and the Appium log are uploaded as the `test-evidence` artifact and kept for 7 days.
 - **Supply chain.** The APK is verified against its SHA-256 checksum before it is installed. The third-party emulator action is pinned to a commit SHA, and the official GitHub actions are pinned to a major version.
 - **No script injection.** The manual tag expression reaches the shell through an environment variable, never pasted into the command.
@@ -109,6 +120,11 @@ Accessibility and UX issues found while designing the tests. They are reported h
 | OBS-01 | Login accepts any username and password except the locked out user, although the screen suggests that only the listed users are valid. Treated as a known limitation of the demo app |
 | OBS-02 | The locked out message appears under the password field, so the user may think the password is wrong when the problem is the account |
 | OBS-03 | With both fields empty, only "Username is required" appears. The user learns about the missing password only on a second attempt |
+
+## Tooling notes
+
+- **TypeScript 6.0, on purpose.** TypeScript 7 (the native compiler) does not ship the JavaScript API that `typescript-eslint` needs for type-aware rules, and `typescript-eslint` supports TypeScript up to 6.0. The version is pinned with `~6.0.3` so that an install never moves it to an unsupported release. Move to 7 when `typescript-eslint` supports it.
+- **Markdown is not formatted by Prettier.** The docs are mostly tables, and Prettier pads every cell: a one-word edit would rewrite the whole table in the diff.
 
 ## Roadmap
 
