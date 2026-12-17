@@ -1,11 +1,23 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import allureReporter from '@wdio/allure-reporter';
 
 export const config: WebdriverIO.Config = {
   // Where and how tests run
   runner: 'local',
   port: 4723,
   specs: ['./features/**/*.feature'],
+  reporters: [
+    ['spec', { showPreface: false }],
+    [
+      'allure',
+      {
+        outputDir: 'allure-results',
+        useCucumberStepReporter: true,
+        disableWebdriverStepsReporting: true,
+      },
+    ],
+  ],
   maxInstances: 1,
 
   // Which device and app
@@ -30,7 +42,6 @@ export const config: WebdriverIO.Config = {
 
   // Cucumber
   framework: 'cucumber',
-  reporters: [['spec', { showPreface: false }]],
   cucumberOpts: {
     require: ['./steps/**/*.ts', './support/**/*.ts'],
     timeout: 60000,
@@ -38,6 +49,7 @@ export const config: WebdriverIO.Config = {
 
   // Evidence: create the folders once, before any test runs
   onPrepare: () => {
+    fs.rmSync('./allure-results', { recursive: true, force: true });
     fs.mkdirSync('./reports/screenshots', { recursive: true });
     fs.mkdirSync('./reports/logs', { recursive: true });
   },
@@ -50,7 +62,9 @@ export const config: WebdriverIO.Config = {
     await browser.saveScreenshot(`./reports/screenshots/${name}.png`);
 
     const logcat = await driver.getLogs('logcat');
-    fs.writeFileSync(`./reports/logs/${name}-logcat.json`, JSON.stringify(logcat, null, 2));
+    const logcatJson = JSON.stringify(logcat, null, 2);
+    fs.writeFileSync(`./reports/logs/${name}-logcat.json`, logcatJson);
+    await allureReporter.addAttachment('logcat', logcatJson, 'application/json');
   },
 
   // Appium starts and stops automatically, local only. Its log goes to reports/logs
