@@ -1,6 +1,7 @@
 export const APP_ID = 'com.saucelabs.mydemoapp.android';
 
-// queryAppState: 2 = running in background (suspended), 3 = running in background, 4 = running in foreground
+// queryAppState: 1 = not running, 2 = running in background (suspended), 3 = running in background, 4 = running in foreground
+export const NOT_RUNNING_STATE = 1;
 export const BACKGROUND_STATES: readonly number[] = [2, 3];
 export const FOREGROUND_STATE = 4;
 
