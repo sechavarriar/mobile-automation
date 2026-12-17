@@ -10,12 +10,16 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "report": "allure open allure-results --host 127.0.0.1",
-    "report:generate": "allure generate allure-results --clean"
+    "report:generate": "allure generate allure-results --clean",
+    "report:summary": "tsx scripts/test-summary.ts"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "type": "module",
+  "engines": {
+    "node": ">=24.22.1"
+  },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "@types/node": "^24.19.5",
