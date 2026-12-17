@@ -5,3 +5,4 @@ allure-results/
 *.log
 .env
 allure-report/
+history/

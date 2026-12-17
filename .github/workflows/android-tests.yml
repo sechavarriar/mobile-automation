@@ -106,9 +106,21 @@ jobs:
           path: reports/
           retention-days: 7
 
+      - name: Download the report history
+        if: always()
+        env:
+          HISTORY_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/history/history.jsonl
+        run: |
+          mkdir -p history
+          curl -fsSL -o history/history.jsonl "$HISTORY_URL" || { rm -f history/history.jsonl; echo "No published history yet: this report starts it."; }
+
       - name: Generate the Allure report
         if: always()
-        run: npm run report:generate
+        run: |
+          npm run report:generate
+          # Published with the report, so the next run can download it
+          mkdir -p allure-report/history
+          cp history/history.jsonl allure-report/history/
 
       - name: Write the run summary
         if: always()

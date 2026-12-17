@@ -3,6 +3,7 @@ reports/
 apps/
 allure-results/
 allure-report/
+history/
 package-lock.json
 
 # Markdown tables are kept unpadded so that a one-cell edit stays a one-line diff
