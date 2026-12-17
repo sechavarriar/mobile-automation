@@ -26,7 +26,7 @@ jobs:
       - name: Set up Node
         uses: actions/setup-node@v7
         with:
-          node-version: 24
+          node-version-file: .nvmrc
           cache: npm
 
       - name: Install dependencies
@@ -55,7 +55,7 @@ jobs:
       - name: Set up Node
         uses: actions/setup-node@v7
         with:
-          node-version: 24
+          node-version-file: .nvmrc
           cache: npm
 
       - name: Install dependencies
@@ -109,6 +109,10 @@ jobs:
       - name: Generate the Allure report
         if: always()
         run: npm run report:generate
+
+      - name: Write the run summary
+        if: always()
+        run: npm run report:summary
 
       - name: Upload the Allure report
         if: always()
