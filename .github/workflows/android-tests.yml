@@ -118,9 +118,11 @@ jobs:
         if: always()
         run: |
           npm run report:generate
-          # Published with the report, so the next run can download it
-          mkdir -p allure-report/history
-          cp history/history.jsonl allure-report/history/
+          # Published with the report, so the next run can download it. Before the first nightly run there is none.
+          if [ -f history/history.jsonl ]; then
+            mkdir -p allure-report/history
+            cp history/history.jsonl allure-report/history/
+          fi
 
       - name: Write the run summary
         if: always()
