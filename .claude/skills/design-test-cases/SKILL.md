@@ -8,10 +8,14 @@ argument-hint: "[screen or flow]"
 
 Screen or flow: $ARGUMENTS (if empty, ask which one).
 
-Output: `docs/test-design/<screen>.md`. Do not create or edit any other file, except screen captures in `reports/design/` (ignored by git).
+Output: `docs/test-design/<screen>.md`. Do not create or edit any other file, except screen captures in `reports/design/` (ignored by git). The only git commands allowed are the ones in step 0.
 
 ## Steps
 
+0. Run `git branch --show-current`. If it is not `main`, continue on that branch. If it is `main`:
+   - Run `git status --porcelain`. If there are uncommitted changes, stop and ask the user what to do with them.
+   - Otherwise run `git pull`, then `git switch -c test/<screen>` (for example `test/product-detail`), and tell the user the branch name.
+   - If any command fails, stop and show the error. Never commit, push, stash or discard changes.
 1. Read `.claude/qa-rules.md`.
 2. Read what already exists for this screen: `features/`, `screens/` and `docs/test-design/`. Do not duplicate approved or automated cases.
 3. Gather the evidence of how the screen looks and behaves: texts, messages, fields, buttons and element attributes. The sources are:

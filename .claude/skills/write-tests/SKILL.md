@@ -10,6 +10,7 @@ Screen or flow: $ARGUMENTS (if empty, ask which one).
 
 ## Before writing
 
+0. Run `git branch --show-current`. If the branch is `main`, stop and ask the user to create a branch first (for example `test/<screen>`). Do not create or switch branches yourself.
 1. Read `.claude/qa-rules.md` and `docs/test-design/<screen>.md`.
 2. If the matrix does not exist or has no `approved` cases, stop and say so. Implement only `approved` cases that are not automated yet.
 3. If an approved case breaks a rule (for example, an "A or B" outcome or an assertion that can pass by chance), do not implement it: list it in the report and ask the user.
