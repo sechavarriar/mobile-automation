@@ -92,7 +92,11 @@ jobs:
           ram-size: 4096M
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
-          script: npm test -- --cucumberOpts.tags="$TAGS"
+          # The freshly booted CI emulator can show "Pixel Launcher isn't responding" over the app.
+          # Hiding system error dialogs keeps it from covering the screen; an app crash still fails the test.
+          script: |
+            adb shell settings put global hide_error_dialogs 1
+            npm test -- --cucumberOpts.tags="$TAGS"
 
       - name: Upload evidence
         if: failure()
