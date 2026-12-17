@@ -12,6 +12,7 @@ Output: `docs/test-design/<screen>.md`. Do not create or edit any other file, ex
 
 ## Steps
 
+0. Run `git branch --show-current`. If the branch is `main`, stop and ask the user to create a branch first (for example `test/<screen>`). Do not create or switch branches yourself.
 1. Read `.claude/qa-rules.md`.
 2. Read what already exists for this screen: `features/`, `screens/` and `docs/test-design/`. Do not duplicate approved or automated cases.
 3. Gather the evidence of how the screen looks and behaves: texts, messages, fields, buttons and element attributes. The sources are:
