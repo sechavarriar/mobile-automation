@@ -5,7 +5,7 @@ import globals from 'globals';
 import prettier from 'eslint-config-prettier';
 
 export default tseslint.config(
-  { ignores: ['node_modules/', 'reports/', 'apps/', 'allure-results/', 'allure-report/'] },
+  { ignores: ['node_modules/', 'reports/', 'apps/', 'allure-results/', 'allure-report/', 'history/'] },
 
   js.configs.recommended,
   ...tseslint.configs.recommendedTypeChecked,

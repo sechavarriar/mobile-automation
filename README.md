@@ -41,6 +41,7 @@ docs/test-design/  Approved test case matrices
 .github/dependabot.yml  Weekly dependency update pull requests
 .vscode/           Links the Cucumber extension to the step definitions
 wdio.conf.ts       WebdriverIO, Appium and Cucumber configuration
+allurerc.ts        Allure report configuration: where the history is kept
 eslint.config.mjs  ESLint with type-aware rules
 .prettierrc.json   Prettier code style
 .nvmrc, .npmrc     Node version for developers and the CI; npm refuses an older Node
@@ -103,6 +104,7 @@ Which tests run depends on the trigger:
 - **Protected `main`.** Changes reach `main` only through a pull request, after both jobs pass.
 - **Summary on the run page.** Every run shows a table with passed, failed and broken scenarios, the names of the ones that did not pass and where to find the report, without downloading anything.
 - **Allure report on every run.** It is built even when tests fail and uploaded as the `allure-report` artifact (14 days), pull requests included. On `main` it is also published to [GitHub Pages](https://sechavarriar.github.io/mobile-automation/), whose environment only accepts `main`.
+- **Report history.** The published report shows trends and flaky tests from `history/history.jsonl`. The CI downloads the file from GitHub Pages before it builds the report and publishes it again with the report. Only the nightly regression adds a line (the last 50 are kept): merges and pull requests run `@smoke` only, and a report where a test did not run would cut that test's history short. They still read the history to show trends.
 - **Evidence on failure.** The screenshot of the failed scenario, the Android log (logcat) and the Appium log are uploaded as the `test-evidence` artifact and kept for 7 days.
 - **Supply chain.** The APK is verified against its SHA-256 checksum before it is installed. The third-party emulator action is pinned to a commit SHA, and the official GitHub actions are pinned to a major version. Dependabot opens one grouped pull request a week for npm packages and one for actions, including the pinned SHA, and the CI checks each one before it is merged. TypeScript only gets patch updates, because of the `typescript-eslint` limit in the Tooling notes, and `@types/node` stays on the Node major in `.nvmrc`. Dependabot groups major updates with the rest, so run the full regression before merging one that moves Appium or the driver to a new major.
 - **No script injection.** The manual tag expression reaches the shell through an environment variable, never pasted into the command.
@@ -167,4 +169,3 @@ Expected outcomes that come from the team's own judgment, not from something the
 ## Roadmap
 
 - Product detail, cart and checkout flows
-- Allure history between published reports, to show trends and flaky tests
