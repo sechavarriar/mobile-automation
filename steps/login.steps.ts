@@ -35,7 +35,7 @@ Given("I have typed the {persona} user's username and password with the keyboard
   await LoginScreen.enterPassword(password);
   await LoginScreen.focusPasswordField();
   await driver.waitUntil(() => driver.isKeyboardShown(), {
-    timeoutMsg: 'keyboard was not shown',
+    timeoutMsg: 'The keyboard was not shown',
   });
 });
 
@@ -122,7 +122,7 @@ Then("the {persona} user's password should be hidden", async (userType: UserType
 
 Then('the app should move to the background', async () => {
   await driver.waitUntil(async () => (await appState()) !== FOREGROUND_STATE, {
-    timeoutMsg: 'app stayed in the foreground',
+    timeoutMsg: 'The app stayed in the foreground',
   });
   expect(BACKGROUND_STATES).toContain(await appState());
 });

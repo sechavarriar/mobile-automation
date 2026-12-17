@@ -23,14 +23,14 @@ export const config: WebdriverIO.Config = {
   ],
 
   // Timeouts and logs
-  logLevel: 'info',
+  logLevel: 'warn',
   waitforTimeout: 10000,
   connectionRetryTimeout: 120000,
   connectionRetryCount: 3,
 
   // Cucumber
   framework: 'cucumber',
-  reporters: ['spec'],
+  reporters: [['spec', { showPreface: false }]],
   cucumberOpts: {
     require: ['./steps/**/*.ts', './support/**/*.ts'],
     timeout: 60000,
@@ -42,11 +42,11 @@ export const config: WebdriverIO.Config = {
     fs.mkdirSync('./reports/logs', { recursive: true });
   },
 
-  // Evidence: when a step fails, save what the screen showed and the Android log
-  afterStep: async (step, scenario, result) => {
+  // Evidence: when a scenario fails, in a step or in a hook, save the screen and the Android log
+  afterScenario: async (world, result) => {
     if (result.passed) return;
 
-    const name = `${scenario.name}-${step.text}`.replace(/[^a-z0-9]+/gi, '-').slice(0, 100);
+    const name = world.pickle.name.replace(/[^a-z0-9]+/gi, '-').slice(0, 100);
     await browser.saveScreenshot(`./reports/screenshots/${name}.png`);
 
     const logcat = await driver.getLogs('logcat');

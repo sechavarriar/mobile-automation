@@ -34,7 +34,7 @@ class LoginScreen {
   }
 
   async waitForScreen() {
-    await this.usernameField.waitForDisplayed();
+    await this.usernameField.waitForDisplayed({ timeoutMsg: 'The login screen was not shown' });
   }
 
   async enterUsername(username: string) {

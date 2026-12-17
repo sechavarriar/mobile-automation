@@ -13,7 +13,7 @@ class ProductDetailScreen {
   }
 
   async waitForScreen() {
-    await this.addToCartButton.waitForDisplayed();
+    await this.addToCartButton.waitForDisplayed({ timeoutMsg: 'The product detail was not shown' });
   }
 }
 

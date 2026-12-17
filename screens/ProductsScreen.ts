@@ -52,18 +52,18 @@ class ProductsScreen {
   }
 
   async waitForScreen() {
-    await this.productsTitle.waitForDisplayed();
+    await this.productsTitle.waitForDisplayed({ timeoutMsg: 'The product catalog was not shown' });
     await browser.waitUntil(async () => (await this.productsTitle.getText()) === 'Products', {
-      timeoutMsg: 'the product catalog title "Products" was not shown',
+      timeoutMsg: 'The product catalog title "Products" was not shown',
     });
   }
 
   async sortBy(order: SortOrder) {
     await this.sortButton.click();
-    await this.sortOption(order).waitForDisplayed();
+    await this.sortOption(order).waitForDisplayed({ timeoutMsg: `The sort option "${order}" was not shown` });
     await this.sortOption(order).click();
     // Wait for the dialog to close, so the next tap reaches the catalog and not the closing dialog
-    await this.sortOption(order).waitForDisplayed({ reverse: true });
+    await this.sortOption(order).waitForDisplayed({ reverse: true, timeoutMsg: 'The sort dialog did not close' });
   }
 
   async openProduct(index: number) {

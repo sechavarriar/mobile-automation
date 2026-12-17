@@ -10,7 +10,7 @@ export async function appState() {
 
 async function waitUntilInBackground() {
   await driver.waitUntil(async () => BACKGROUND_STATES.includes(await appState()), {
-    timeoutMsg: 'app did not move to the background',
+    timeoutMsg: 'The app did not move to the background',
   });
 }
 

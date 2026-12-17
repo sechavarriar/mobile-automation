@@ -58,6 +58,7 @@ If two sources contradict each other, write it down and let the user decide.
 - Do not wait before every action on a screen that is already loaded.
 - `expect` matchers (`toBeDisplayed`, `toHaveText`) wait on their own up to `waitforTimeout`.
 - Never use fixed pauses (`browser.pause`).
+- Every `waitForDisplayed` and `waitUntil` has a `timeoutMsg` in business language that says what the shopper should have seen ("The product catalog was not shown"), never a selector. Hooks rethrow their errors with the hook's name ("Before hook: ...").
 
 ## 6. Gherkin
 

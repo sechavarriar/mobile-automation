@@ -16,21 +16,21 @@ class MenuScreen {
   }
 
   async open() {
-    await this.menuButton.waitForDisplayed();
+    await this.menuButton.waitForDisplayed({ timeoutMsg: 'The menu button was not shown' });
     await this.menuButton.click();
   }
 
   async openLogin() {
     await this.open();
-    await this.loginMenuItem.waitForDisplayed();
+    await this.loginMenuItem.waitForDisplayed({ timeoutMsg: 'The Log In option was not shown in the menu' });
     await this.loginMenuItem.click();
   }
 
   async logout() {
     await this.open();
-    await this.logoutMenuItem.waitForDisplayed();
+    await this.logoutMenuItem.waitForDisplayed({ timeoutMsg: 'The Log Out option was not shown in the menu' });
     await this.logoutMenuItem.click();
-    await this.logoutConfirmButton.waitForDisplayed();
+    await this.logoutConfirmButton.waitForDisplayed({ timeoutMsg: 'The log out confirmation dialog was not shown' });
     await this.logoutConfirmButton.click();
   }
 }
