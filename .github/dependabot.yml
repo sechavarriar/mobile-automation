@@ -14,6 +14,9 @@ updates:
       # typescript-eslint supports TypeScript up to 6.0 (see Tooling notes in the README)
       - dependency-name: typescript
         update-types: ['version-update:semver-major', 'version-update:semver-minor']
+      # The types follow the Node major in .nvmrc; raise both together
+      - dependency-name: '@types/node'
+        update-types: ['version-update:semver-major']
 
   - package-ecosystem: github-actions
     directory: /

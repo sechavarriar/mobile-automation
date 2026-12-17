@@ -6,7 +6,7 @@
 
 End-to-end tests for [Sauce Labs My Demo App](https://github.com/saucelabs/my-demo-app-android) 2.3.0 on Android, written in plain-language Gherkin and run on an emulator in GitHub Actions on every pull request.
 
-**Stack:** WebdriverIO 10 · Appium 3 (UiAutomator2) · Cucumber · TypeScript · Allure · ESLint · Prettier · GitHub Actions
+**Stack:** WebdriverIO 10 · Appium 4 (UiAutomator2) · Cucumber · TypeScript · Allure · ESLint · Prettier · GitHub Actions
 
 ## What this project shows
 
@@ -103,7 +103,7 @@ Which tests run depends on the trigger:
 - **Summary on the run page.** Every run shows a table with passed, failed and broken scenarios, the names of the ones that did not pass and where to find the report, without downloading anything.
 - **Allure report on every run.** It is built even when tests fail and uploaded as the `allure-report` artifact (14 days), pull requests included. On `main` it is also published to [GitHub Pages](https://sechavarriar.github.io/mobile-automation/), whose environment only accepts `main`.
 - **Evidence on failure.** The screenshot of the failed scenario, the Android log (logcat) and the Appium log are uploaded as the `test-evidence` artifact and kept for 7 days.
-- **Supply chain.** The APK is verified against its SHA-256 checksum before it is installed. The third-party emulator action is pinned to a commit SHA, and the official GitHub actions are pinned to a major version. Dependabot opens one grouped pull request a week for npm packages and one for actions, including the pinned SHA, and the CI checks each one before it is merged. TypeScript only gets patch updates, because of the `typescript-eslint` limit in the Tooling notes.
+- **Supply chain.** The APK is verified against its SHA-256 checksum before it is installed. The third-party emulator action is pinned to a commit SHA, and the official GitHub actions are pinned to a major version. Dependabot opens one grouped pull request a week for npm packages and one for actions, including the pinned SHA, and the CI checks each one before it is merged. TypeScript only gets patch updates, because of the `typescript-eslint` limit in the Tooling notes, and `@types/node` stays on the Node major in `.nvmrc`. Dependabot groups major updates with the rest, so run the full regression before merging one that moves Appium or the driver to a new major.
 - **No script injection.** The manual tag expression reaches the shell through an environment variable, never pasted into the command.
 
 ## AI-assisted workflow
