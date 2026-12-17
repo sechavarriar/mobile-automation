@@ -2,9 +2,11 @@
 
 [![Android tests](https://github.com/sechavarriar/mobile-automation/actions/workflows/android-tests.yml/badge.svg)](https://github.com/sechavarriar/mobile-automation/actions/workflows/android-tests.yml)
 
+**Latest test report:** [sechavarriar.github.io/mobile-automation](https://sechavarriar.github.io/mobile-automation/) (Allure, published from `main`)
+
 End-to-end tests for [Sauce Labs My Demo App](https://github.com/saucelabs/my-demo-app-android) 2.3.0 on Android, written in plain-language Gherkin and run on an emulator in GitHub Actions on every pull request.
 
-**Stack:** WebdriverIO 10 · Appium 3 (UiAutomator2) · Cucumber · TypeScript · ESLint · Prettier · GitHub Actions
+**Stack:** WebdriverIO 10 · Appium 3 (UiAutomator2) · Cucumber · TypeScript · Allure · ESLint · Prettier · GitHub Actions
 
 ## What this project shows
 
@@ -70,17 +72,20 @@ npm run test:smoke
 | `npm run lint` | ESLint, with type-aware rules |
 | `npm run format` | Prettier: formats the code |
 | `npm run format:check` | Prettier: only checks the format, as the CI does |
+| `npm run report` | Builds the Allure report from the last run and opens it on `127.0.0.1` |
+| `npm run report:generate` | Builds the Allure report in `allure-report/` without opening it, as the CI does |
 
-When a step fails, the screenshot and logs are saved in `reports/`.
+When a scenario fails, in a step or in a hook, the screenshot and the Android log are saved in `reports/` and attached to that test in the Allure report. Errors say what the shopper should have seen ("The product catalog was not shown"), not which selector timed out.
 
 ## Continuous integration
 
-The workflow [`android-tests.yml`](.github/workflows/android-tests.yml) has two jobs:
+The workflow [`android-tests.yml`](.github/workflows/android-tests.yml) has three jobs:
 
 | Job | What it does | Time |
 |---|---|---|
 | `static-checks` | Type-check, lint and format check. No device needed | Under a minute |
 | `tests` | Downloads the APK, starts an Android 14 emulator and runs the tests. It starts only if `static-checks` passed | About 3 minutes |
+| `publish-report` | Publishes the Allure report to GitHub Pages. Only on `main`, and only when `tests` ran | Under a minute |
 
 Which tests run depends on the trigger:
 
@@ -91,7 +96,8 @@ Which tests run depends on the trigger:
 | Manual (**Run workflow**) | Any Cucumber tag expression, for example `@LOG-02 or @LOG-05` |
 
 - **Protected `main`.** Changes reach `main` only through a pull request, after both jobs pass.
-- **Evidence on failure.** A screenshot of the failed step, the Android log (logcat) and the Appium log are uploaded as the `test-evidence` artifact and kept for 7 days.
+- **Allure report on every run.** It is built even when tests fail and uploaded as the `allure-report` artifact (14 days), pull requests included. On `main` it is also published to [GitHub Pages](https://sechavarriar.github.io/mobile-automation/), whose environment only accepts `main`.
+- **Evidence on failure.** The screenshot of the failed scenario, the Android log (logcat) and the Appium log are uploaded as the `test-evidence` artifact and kept for 7 days.
 - **Supply chain.** The APK is verified against its SHA-256 checksum before it is installed. The third-party emulator action is pinned to a commit SHA, and the official GitHub actions are pinned to a major version.
 - **No script injection.** The manual tag expression reaches the shell through an environment variable, never pasted into the command.
 
@@ -146,9 +152,11 @@ Expected outcomes that come from the team's own judgment, not from something the
 ## Tooling notes
 
 - **TypeScript 6.0, on purpose.** TypeScript 7 (the native compiler) does not ship the JavaScript API that `typescript-eslint` needs for type-aware rules, and `typescript-eslint` supports TypeScript up to 6.0. The version is pinned with `~6.0.3` so that an install never moves it to an unsupported release. Move to 7 when `typescript-eslint` supports it.
+- **System error dialogs are hidden on the CI emulator.** A freshly booted emulator can show "Pixel Launcher isn't responding" over the app, which made the first scenario of a run fail now and then. The CI runs `adb shell settings put global hide_error_dialogs 1` before the tests. An app crash still fails the test and shows in the logcat.
+- **Allure 3, not the classic CLI.** It runs on Node, so neither the developer nor the CI needs Java to build the report.
 - **Markdown is not formatted by Prettier.** The docs are mostly tables, and Prettier pads every cell: a one-word edit would rewrite the whole table in the diff.
 
 ## Roadmap
 
 - Product detail, cart and checkout flows
-- HTML test report published from CI
+- Allure history between published reports, to show trends and flaky tests
