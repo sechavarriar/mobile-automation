@@ -20,22 +20,23 @@ Notes from the user: $ARGUMENTS
 
 5. Run `npm run typecheck`, `npm run lint` and `npm run format:check`. If one fails, stop and show the error: do not open a pull request that the CI will reject.
 6. Tests need the emulator, so do not run them on your own. If the branch changes `features/`, `steps/`, `screens/`, `support/` or `wdio.conf.ts`, ask the user which tags they ran and with what result, and write down only what they say.
+7. If the branch changes `features/`, `docs/test-design/` or the findings in `qa-rules.md` but not `README.md`, stop and tell the user which README sections look out of date (Coverage, Findings, Assumptions, Roadmap). Do not edit the README yourself; continue only if the user says it is not needed.
 
 ## The description
 
-7. Fill the three sections of the template:
+8. Fill the three sections of the template:
    - **Why**: the problem or the goal, with the link to the run, issue or pull request it comes from when there is one.
    - **What changes**: what the reviewer will find in the diff, grouped by topic. Name the case ids (`@CAT-06`) when tests change.
-   - **How it was checked**: the checks from steps 5 and 6 with their result. Then a line for what was not checked and why. Never claim a check that did not run.
-8. Title: one line in the style of the history (`test:`, `fix:`, `chore:`, `ci:`, `docs:`), under 70 characters, in plain English.
-9. Write only what the diff and the user's notes show. No guesses about intent and no marketing words.
-10. End the description with "Description drafted with Claude Code." (section 11). Never add the generic "Generated with Claude Code" line.
+   - **How it was checked**: the checks from steps 5 to 7 with their result. Then a line for what was not checked and why. Never claim a check that did not run.
+9. Title: one line in the style of the history (`test:`, `fix:`, `chore:`, `ci:`, `docs:`), under 70 characters, in plain English.
+10. Write only what the diff and the user's notes show. No guesses about intent and no marketing words.
+11. End the description with "Description drafted with Claude Code." (section 11). Never add the generic "Generated with Claude Code" line.
 
 ## Publishing
 
-11. Show the title and the full description to the user and wait for an explicit yes. Apply the changes they ask for.
-12. After the yes: `git push -u origin <branch>`, then `gh pr create --base main --title ... --body-file <file>`, or `gh pr edit <number> --body-file <file>` for an open one. Write the body to a temporary file outside the repository.
-13. Reply with the pull request URL.
+12. Show the title and the full description to the user and wait for an explicit yes. Apply the changes they ask for.
+13. After the yes: `git push -u origin <branch>`, then `gh pr create --base main --title ... --body-file <file>`, or `gh pr edit <number> --body-file <file>` for an open one. Write the body to a temporary file outside the repository.
+14. Reply with the pull request URL.
 
 ## Never
 
