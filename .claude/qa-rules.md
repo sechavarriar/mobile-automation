@@ -138,3 +138,17 @@ AI attribution says only what happened:
 
 - Commits: add `Co-Authored-By: Claude <noreply@anthropic.com>` only when Claude wrote part of the change. A change the person wrote has no attribution.
 - Pull requests: never the generic "Generated with Claude Code" line. When Claude drafted the description, end it with "Description drafted with Claude Code."; when the person wrote it, add nothing.
+
+## 12. When the app changes
+
+A test that fails after a new app version is triaged before anything is touched. Read the screen again (as in the `design-test-cases` skill) and sort the change:
+
+| What changed | What is updated | Design again? |
+|---|---|---|
+| **Structure only:** layout, `resource-id`, element order. Same texts, same behavior | Only the getters in `screens/`, and the selector table in section 4 if the element is listed. Features, steps and expected values stay the same | No. The scenarios must pass unchanged: that proves the behavior did not change |
+| **An expected value:** a text, a message, a price | The matrix row with its new evidence, then the feature or step. Section 2 applies: shown with the source and approved by the user | No, only that case |
+| **Behavior:** a rule, a flow, a state | Run `design-test-cases` in review mode for the screen, then `write-tests` for the approved changes | Yes, only the affected cases |
+
+- When it is unclear which kind of change it is, treat it as the stricter one.
+- A test is never made green by changing its expected value without this triage.
+- Each matrix records the app version its evidence was read from. When the APK in `wdio.conf.ts` changes, every matrix with an older version is reviewed.

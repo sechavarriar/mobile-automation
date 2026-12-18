@@ -13,6 +13,7 @@ Screen or flow: $ARGUMENTS (if empty, ask which one).
 0. Run `git branch --show-current`. If the branch is `main`, stop and ask the user to create a branch first (for example `test/<screen>`). Do not create or switch branches yourself.
 1. Read `.claude/qa-rules.md` and `docs/test-design/<screen>.md`.
 2. If the matrix does not exist or has no `approved` cases, stop and say so. Implement only `approved` cases that are not automated yet.
+   - If the matrix has a `## Review` section, apply only its approved verdicts (section 12 of the rules): `structure changed` touches only `screens/`; `value changed` updates the expected value exactly as approved; `behavior changed` and new cases are implemented like any new case; `obsolete` cases are removed from the feature. Then update the matrix's "App version" line.
 3. If an approved case breaks a rule (for example, an "A or B" outcome or an assertion that can pass by chance), do not implement it: list it in the report and ask the user.
 4. Read the login implementation: `features/login.feature`, `steps/login.steps.ts`, `screens/`, `support/`. It is the reference pattern: copy its structure and naming, do not invent another one.
 5. Reuse existing steps, screen getters and screen actions. Create a new one only when none fits.
