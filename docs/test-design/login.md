@@ -1,5 +1,7 @@
 # Test design: login
 
+App version: 2.3.0 (mda-2.3.0-27.apk)
+
 Evidence used:
 - Project files: `.claude/qa-rules.md` (selector table, findings A11Y-01..03 and OBS-01), `features/login.feature`, `steps/login.steps.ts`, `screens/*.ts`, `support/users.ts`.
 - Manual exploration on `emulator-5554`, app `mda-2.3.0-27.apk`, each attempt from a clean app (`pm clear`), UI captured with `uiautomator dump` (2026-12-15). Captured attributes are quoted in the Evidence column.

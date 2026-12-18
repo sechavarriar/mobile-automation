@@ -1,5 +1,7 @@
 # Test design: product detail
 
+App version: 2.3.0 (mda-2.3.0-27.apk)
+
 Evidence used:
 - Project files: `.claude/qa-rules.md` (selectors, findings A11Y-01..12, OBS-01..05), `docs/test-design/catalog.md` (CAT-05, CAT-06, cart candidates CAT-07..09), `docs/test-design/login.md` (LOG-12), `features/catalog.feature`, `screens/ProductDetailScreen.ts`, `support/users.ts`.
 - Screen read on `emulator-5554` with `uiautomator dump` and `screencap` (2026-12-16, files in `reports/design/`, ignored by git):

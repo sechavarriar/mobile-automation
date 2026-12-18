@@ -1,5 +1,7 @@
 # Test design: catalog
 
+App version: 2.3.0 (mda-2.3.0-27.apk)
+
 Evidence used:
 - Project files: `.claude/qa-rules.md` (selector table, findings A11Y-01..07, OBS-01..03), `docs/test-design/login.md`, `features/login.feature`, `screens/*.ts`, `support/users.ts`.
 - Screen read on `emulator-5554` with `uiautomator dump` and `screencap` while the user drove the app (2026-12-16). Files in `reports/design/` (ignored by git):
