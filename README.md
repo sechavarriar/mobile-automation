@@ -6,7 +6,7 @@
 
 **54** automated scenarios · **5** screens · **41** documented findings · regression run **every night** on an Android emulator in the cloud
 
-### [▶ See the live test report](https://sechavarriar.github.io/mobile-automation/)
+### [▶ See the live test report](https://sechavarriar.github.io/mobile-automation/) · [Contact me on LinkedIn](https://www.linkedin.com/in/sechavarriar/)
 
 <table>
 <tr>
