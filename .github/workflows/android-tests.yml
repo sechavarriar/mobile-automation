@@ -46,7 +46,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
-      TAGS: ${{ github.event_name == 'schedule' && '@regression' || inputs.tags || '@smoke' }}
+      # The nightly regression leaves out the scenarios that fail because of a known app bug (@bug)
+      TAGS: ${{ github.event_name == 'schedule' && '@regression and not @bug' || inputs.tags || '@smoke' }}
 
     steps:
       - name: Check out the code

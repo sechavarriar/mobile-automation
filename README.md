@@ -24,8 +24,9 @@ End-to-end tests for [Sauce Labs My Demo App](https://github.com/saucelabs/my-de
 | Login | 11 | Valid and locked out users, log out, empty fields, password masking, keyboard, Back button, leaving and coming back to the app, autofill from the user list |
 | Catalog | 7 | Default order, sorting by name and by price, order kept after viewing a product, opening a product, rating a product |
 | Product detail | 9 | Adding to the cart, quantity up and down, quantity limits at zero, adding the same product twice, rating, quantity kept after leaving the app |
+| Cart | 11 | Products, quantities and totals, changing a quantity, removing products, the empty cart, the cart kept after logging in, and two products that the app does not add correctly |
 
-Tags: `@smoke` is the critical path, kept to one scenario (a registered shopper logs in) so that pull request checks stay short; `@regression` is every scenario, `@negative` marks rejected actions, and each scenario also has its case id (`@LOG-03`, `@CAT-02`, `@PRD-04`).
+Tags: `@smoke` is the critical path, kept to one scenario (a registered shopper logs in) so that pull request checks stay short; `@regression` is every scenario, `@negative` marks rejected actions, `@bug` marks scenarios that fail because of a known bug of the app, together with its finding (`@OBS-09`), and each scenario also has its case id (`@LOG-03`, `@CAT-02`, `@PRD-04`).
 
 ## Project structure
 
@@ -99,7 +100,7 @@ Which tests run depends on the trigger:
 | Trigger | Tests |
 |---|---|
 | Pull request or push to `main` | `@smoke` |
-| Every night at 07:00 UTC | `@regression` |
+| Every night at 07:00 UTC | `@regression and not @bug`: known app bugs are left out, so a red night means something new |
 | Manual (**Run workflow**) | Any Cucumber tag expression, for example `@LOG-02 or @LOG-05` |
 
 - **Protected `main`.** Changes reach `main` only through a pull request, after both jobs pass.
@@ -158,23 +159,28 @@ Accessibility and UX issues found while designing the tests. They are reported h
 | A11Y-06 | The app is locked to portrait, against WCAG 2.1 SC 1.3.4 (Orientation) |
 | A11Y-07 | The "Login" title is not marked as a heading, so it cannot be reached with heading navigation |
 | A11Y-08 | In the catalog, every product name is announced as "Product Title" and every price as "Product Price", so a screen reader user cannot tell products apart |
-| A11Y-09 | The rating stars, in the catalog and on the product detail, have no accessible name and do not expose the current rating |
+| A11Y-09 | The rating stars, in the catalog, on the product detail and in the cart, have no accessible name and do not expose the current rating |
 | A11Y-10 | The sort button is announced as "Shows current sorting order and displays available sorting options", but it never says which order is active |
 | A11Y-11 | The sort dialog does not expose which option is selected; the selection is only a tick image |
 | A11Y-12 | The cart button is announced as "View cart" without the number of items in it |
 | A11Y-13 | On the product detail, the chosen colour is not exposed as selected; the only sign is a ring image, and the colour options have no accessible name |
-| A11Y-14 | The quantity on the product detail has no label, so a screen reader announces only a number |
+| A11Y-14 | The quantity on the product detail and in the cart has no label, so a screen reader announces only a number |
 | A11Y-15 | The Add to cart button is announced as "Tap to add product to cart" instead of its visible name, "Add to cart" |
-| A11Y-16 | The product image is announced as "Displays selected product" for every product, instead of naming the product |
+| A11Y-16 | The product image, on the product detail and in the cart, is announced as "Displays selected product" for every product, instead of naming the product |
 | A11Y-17 | At quantity 0 the "−" button does nothing, but it is announced as enabled and looks the same as at quantity 1 |
 | A11Y-18 | In the cart, the chosen colour is only a coloured circle, announced the same for every colour, so a screen reader user or a colour-blind shopper cannot tell which colour is in the cart |
+| A11Y-19 | In the cart, the Remove Item button is announced as "Removes product from cart", without its visible name or which product it removes |
+| A11Y-20 | The Proceed To Checkout button is announced as "Confirms products for checkout" instead of its visible name |
 | OBS-01 | Login accepts any username and password except the locked out user, although the screen suggests that only the listed users are valid. Treated as a known limitation of the demo app |
 | OBS-02 | The locked out message appears under the password field, so the user may think the password is wrong when the problem is the account |
 | OBS-03 | With both fields empty, only "Username is required" appears. The user learns about the missing password only on a second attempt |
 | OBS-04 | In the catalog, tapping a product's name does nothing; only the image opens the product |
 | OBS-05 | The "Test.allTheThings() T-Shirt" products are shown with photos of long-sleeve sweatshirts |
 | OBS-06 | The catalog sells "Sauce Labs Backpack (green)" as its own product, and "Sauce Labs Backpack" also offers a Green colour in another shade, so the name does not tell the shopper which green they get |
-| OBS-07 | On the product detail, choosing another colour does not change the product image, so the shopper cannot see the colour they chose |
+| OBS-07 | On the product detail, choosing another colour does not change the product image, so the shopper cannot see the colour they chose. The cart shows the same image |
+| OBS-08 | With one product, the cart total reads "1 Items" instead of "1 Item" |
+| OBS-09 | Tapping the second product in the catalog closes the app (crash), whatever the sort order. It also happened with products further down the list, so some products cannot be opened or added to the cart, such as "Sauce Labs Bike Light". CRT-10 fails until the app is fixed |
+| OBS-10 | One tap on Add to cart adds 10 "Sauce Labs Bolt T-Shirt" instead of 1. CRT-11 fails until the app is fixed |
 
 ## Assumptions
 
@@ -188,6 +194,8 @@ Expected outcomes that come from the team's own judgment, not from something the
 | CAT-06 | Tapping a product's image in the catalog opens that product's detail | 2026-12-16 |
 | PRD-04, PRD-09 | At quantity 0 only Add to cart is disabled, and it is enabled again at quantity 1 | 2026-12-17 |
 | PRD-11 | At quantity 0 the "−" button does nothing, so the quantity stops at zero | 2026-12-17 |
+| CRT-06 | Products added while logged out stay in the cart after logging in | 2026-12-19 |
+| CRT-08 | At quantity 1 in the cart, the "−" button removes the product | 2026-12-19 |
 
 ## Tooling notes
 
@@ -200,4 +208,4 @@ Expected outcomes that come from the team's own judgment, not from something the
 
 ## Roadmap
 
-- Cart and checkout flows
+- Checkout flow

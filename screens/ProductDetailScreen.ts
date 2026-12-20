@@ -35,6 +35,10 @@ class ProductDetailScreen {
     return $(`id=com.saucelabs.mydemoapp.android:id/start${star}IV`);
   }
 
+  async itemsInCart() {
+    return (await this.cartCount.isDisplayed()) ? Number(await this.cartCount.getText()) : 0;
+  }
+
   async waitForScreen() {
     await this.addToCartButton.waitForDisplayed({ timeoutMsg: 'The product detail was not shown' });
   }
