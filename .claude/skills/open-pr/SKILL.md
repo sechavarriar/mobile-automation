@@ -20,7 +20,7 @@ Notes from the user: $ARGUMENTS
 
 5. Run `npm run typecheck`, `npm run lint` and `npm run format:check`. If one fails, stop and show the error: do not open a pull request that the CI will reject.
 6. Tests need the emulator, so do not run them on your own. If the branch changes `features/`, `steps/`, `screens/`, `support/` or `wdio.conf.ts`, ask the user which tags they ran and with what result, and write down only what they say.
-7. If the branch changes `features/`, `docs/test-design/` or the findings in `qa-rules.md` but not `README.md`, stop and tell the user which README sections look out of date (Coverage, Findings, Assumptions, Roadmap). Do not edit the README yourself; continue only if the user says it is not needed.
+7. If the branch changes `features/`, `docs/test-design/` or the findings in `qa-rules.md` but not the documents that summarise them, stop and tell the user which ones look out of date: the numbers and Coverage in `README.md`, `docs/findings.md` or `docs/assumptions.md`. Do not edit them yourself; continue only if the user says it is not needed.
 
 ## The description
 
