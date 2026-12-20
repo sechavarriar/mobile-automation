@@ -19,6 +19,10 @@ If two sources contradict each other, write it down and let the user decide.
 - Never change an expected value to make a test pass.
 - Never hide a failure: no skipped steps, no `try/catch` that swallows errors, no optional assertions, no retries on assertion failures.
 - A behavior that the app cannot meet by design is documented in the README as a finding (section 9), not automated as a test that always fails. Example: login accepts any credentials except the locked out user, so no test asserts that wrong credentials are rejected.
+- **Known app bugs:** a scenario that fails because of a confirmed bug of the app is tagged `@bug` plus the id of its finding (`@bug @OBS-09`). The nightly regression in CI leaves `@bug` out, so a red night always means something new. This does not hide the failure:
+  - Only with a finding in section 9 and the user's approval. Never for a flaky test, a test code error or a failure that has not been investigated.
+  - The scenario keeps `@regression` and its expected values, and still runs, red, with `npm test` or with the tag `@bug`.
+  - When a new app version arrives, run the `@bug` scenarios. If one passes, remove `@bug` and the finding id from the feature and the matrix, and update the finding.
 - An expected value changes only if it is shown, with the source, that it was misread, and the user approves.
 
 ## 3. Layers
@@ -37,7 +41,7 @@ If two sources contradict each other, write it down and let the user decide.
 
 ## 4. Selectors
 
-1. A selector must match exactly one element. Check it with the Appium Inspector search before using it. Exception: a list whose items repeat the same `resource-id` may be indexed (`$$('id=...')[i]`) only to reach an item by its place in the list: in cases that assert the order, or that act on "the first product" (see the catalog product row below).
+1. A selector must match exactly one element. Check it with the Appium Inspector search before using it. Exception: a list whose items repeat the same `resource-id` may be indexed (`$$('id=...')[i]`) only to reach an item by its place in the list: in cases that assert the order, or that act on "the first product" (see the catalog product row below). When a case names the product, in the catalog or in the cart, the index is never fixed: find the product's position by its name and use that position for its other elements (see the cart product row below). In the catalog this is valid only for products shown with the list scrolled to the top.
 2. Use the accessibility id (`~value`) when `content-desc` is a stable identifier.
 3. When `content-desc` is a phrase for users (read aloud by TalkBack), or is missing, or is generic, use a unique `resource-id`.
 4. Android system dialogs use system ids: `android:id/button1` (positive), `android:id/button2` (negative).
@@ -51,6 +55,7 @@ If two sources contradict each other, write it down and let the user decide.
 | Products title | `id=com.saucelabs.mydemoapp.android:id/productTV` | `content-desc` "title" is generic and not unique across screens. The `resource-id` is also the product name on the product detail, so the catalog is identified by `productTV` **with the text "Products"** |
 | Logout confirmation | `id=android:id/button1` | Standard Android dialog |
 | Catalog product name, price, image, stars | `$$('id=com.saucelabs.mydemoapp.android:id/titleTV')[i]` (also `priceTV`, `productIV`, `start1IV`..`start5IV`) | Every product card repeats the same ids and the cases assert the catalog order. The card has no `resource-id`, so the lists are read separately: valid only with the list scrolled to the top |
+| Cart product price, quantity, "−", "+", Remove Item | Position of the product's name in `$$('id=com.saucelabs.mydemoapp.android:id/titleTV')`, then the same position in `priceTV`, `noTV`, `minusIV`, `plusIV`, `removeBt` | Every product in the cart repeats the same ids. Never a fixed index. Elements outside the visible area are missing from the lists, so the positions only line up when no product above is partly scrolled out and the element itself is on screen |
 
 ## 5. Waits
 
@@ -72,7 +77,7 @@ If two sources contradict each other, write it down and let the user decide.
 - One behavior per scenario: one `When` and one `Then` block. Everything that happens before the behavior under test is a `Given` ("Given I am logged in as a standard user").
 - Steps that repeat the same persona pattern use a Cucumber parameter type instead of repeating the regular expression.
 - Parameter type regexps are literal (`/standard|locked out/`), never computed at runtime, so the VS Code Cucumber extension can resolve the steps. Keep them in sync with `support/users.ts`.
-- Tags: the case id from the test design (`@LOG-03`), `@smoke` for the critical path, `@regression` for every scenario, `@negative` for negative scenarios. A scenario is not removed from `@smoke` because it fails.
+- Tags: the case id from the test design (`@LOG-03`), `@smoke` for the critical path, `@regression` for every scenario, `@negative` for negative scenarios, `@bug` plus the finding id (`@OBS-09`) for a scenario that fails because of a known app bug (section 2). A scenario is not removed from `@smoke` because it fails.
 
 ## 7. Assertions
 
@@ -105,23 +110,28 @@ Accessibility and UX findings go to the README with an id. Current findings:
 | A11Y-06 | The app is locked to portrait. WCAG 2.1 SC 1.3.4 (Orientation) asks content not to be restricted to one orientation unless essential; users with a device mounted in landscape cannot use it | `PLATFORM` |
 | A11Y-07 | The "Login" screen title (`loginTV`) is not marked as a heading (`heading="false"`), so screen reader users cannot jump to it with heading navigation | `PLATFORM` |
 | A11Y-08 | In the catalog, product name and price have `content-desc` "Product Title" and "Product Price", and the image "Product Image", the same for every product. The `content-desc` overrides the visible text, so a screen reader announces "Product Title" instead of the product name and cannot tell products apart | `PLATFORM` |
-| A11Y-09 | The rating stars, in the catalog and on the product detail, have no `content-desc` and their state is not exposed (`selected="false"` before and after rating, also while some are drawn filled): a screen reader user cannot tell what a star does or what the current rating is | `PLATFORM` |
+| A11Y-09 | The rating stars, in the catalog, on the product detail and in the cart, have no `content-desc` and their state is not exposed (`selected="false"` before and after rating, also while some are drawn filled): a screen reader user cannot tell what a star does (in the cart they are not clickable) or what the current rating is | `PLATFORM` |
 | A11Y-10 | The sort button's `content-desc` "Shows current sorting order and displays available sorting options" promises the current order but never changes; the order is only shown by the icon. It is also a long description instead of a short name | `PLATFORM` |
 | A11Y-11 | In the sort dialog the selected option is not exposed (`selected` and `checked` are `false` on every option); the selection is a separate tick image, so a screen reader does not announce which order is active | `PLATFORM` |
 | A11Y-12 | The cart button's `content-desc` "View cart" does not include the item count; the count is a separate text view without context | `PLATFORM` |
 | A11Y-13 | On the product detail the chosen colour is not exposed as a state: every option has `selected="false"`; the only sign is an extra image inside the chosen option (`aroundIV`) whose `content-desc` "Indicates when color is selected" describes the widget instead of saying "selected". The clickable option has no `content-desc` (the colour name is on a non-clickable child) | `PLATFORM` |
-| A11Y-14 | On the product detail the quantity (`noTV`) has no label or `content-desc`, so a screen reader announces only a number, without saying that it is the quantity | `PLATFORM` |
+| A11Y-14 | On the product detail and in the cart the quantity (`noTV`) has no label or `content-desc`, so a screen reader announces only a number, without saying that it is the quantity | `PLATFORM` |
 | A11Y-15 | The Add to cart button shows "Add to cart" but its `content-desc` is "Tap to add product to cart", which replaces the visible name and is phrased as an instruction (same pattern as A11Y-04) | `PLATFORM` |
-| A11Y-16 | The product detail image has `content-desc` "Displays selected product", the same for every product: it describes the widget instead of the product | `PLATFORM` |
+| A11Y-16 | The product image, on the product detail and in the cart, has `content-desc` "Displays selected product", the same for every product: it describes the widget instead of the product | `PLATFORM` |
 | A11Y-17 | At quantity 0 the "−" button does nothing but is exposed as `enabled="true"` and looks the same as at quantity 1: neither screen reader users nor sighted users can tell that it is inactive | `PLATFORM` |
 | A11Y-18 | In the cart the chosen colour is shown only as a coloured circle (`colorIV`) with `content-desc` "Displays color of selected product", the same for every colour: a screen reader user, or a colour-blind shopper, cannot tell which colour is in the cart | `PLATFORM` |
+| A11Y-19 | In the cart, the remove button shows "Remove Item" but its `content-desc` is "Removes product from cart", which replaces the visible name for screen readers and does not say which product it removes | `PLATFORM` |
+| A11Y-20 | The "Proceed To Checkout" button in the cart has `content-desc` "Confirms products for checkout", which replaces the visible name for screen readers (same pattern as A11Y-04 and A11Y-15) | `PLATFORM` |
 | OBS-01 | Login accepts any username and password, except the locked out user, while the screen implies that only the listed users are valid. Treated as a known limitation of the demo app | `APP_TEXT` |
 | OBS-02 | The locked out message is shown in the password error view (`passwordErrorTV`), although the problem is the account, not the password. A user may think the password is wrong | `APP_TEXT` |
 | OBS-03 | With both login fields empty only "Username is required" appears; the shopper learns about the missing password only on a second attempt | `PLATFORM` |
 | OBS-04 | In the catalog, tapping a product's name does nothing; only the image opens the product. Shoppers commonly tap the name | `PLATFORM` |
 | OBS-05 | The "Test.allTheThings() T-Shirt" products are shown with photos of long-sleeve sweatshirts, so the picture contradicts the product name | `APP_TEXT` |
 | OBS-06 | The catalog sells "Sauce Labs Backpack (green)" as its own product, and "Sauce Labs Backpack" also offers a Green colour: the same backpack in a different green. Both are called "green", so the shopper cannot tell from the name which shade they get | `APP_TEXT` |
-| OBS-07 | On the product detail, choosing another colour does not change the product image (the Backpack stays black with Blue chosen), although the image's `content-desc` says it "Displays selected product": the shopper cannot see the colour they chose | `APP_TEXT` |
+| OBS-07 | On the product detail, choosing another colour does not change the product image (the Backpack stays black with Blue chosen), although the image's `content-desc` says it "Displays selected product": the shopper cannot see the colour they chose. The cart shows the same black image with Blue chosen | `APP_TEXT` |
+| OBS-08 | With one product the cart total reads "1 Items" instead of "1 Item" | `APP_TEXT` |
+| OBS-09 | Tapping the second product in the catalog closes the app (crash), whatever the sort order. It also happened with products further down the list, so some products cannot be opened or added to the cart, such as "Sauce Labs Bike Light" | `APP_TEXT` |
+| OBS-10 | "Sauce Labs Bolt T-Shirt" is added 10 times instead of once: one tap on Add to cart with quantity 1 takes the cart count to "10" | `APP_TEXT` |
 
 Before reporting a finding, rule out your own actions: reproduce it from a clean app state.
 

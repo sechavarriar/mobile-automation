@@ -1,3 +1,5 @@
+import { positionOf } from './productList.js';
+
 export type SortOrder = 'Name - Ascending' | 'Name - Descending' | 'Price - Ascending' | 'Price - Descending';
 
 // Resource ids of the options in the "Sort by:" dialog
@@ -68,6 +70,11 @@ class ProductsScreen {
 
   async openProduct(index: number) {
     await this.productImage(index).click();
+  }
+
+  // Only for products shown without scrolling
+  async openProductNamed(name: string) {
+    await this.openProduct(await positionOf(name, `"${name}" was not shown in the catalog`));
   }
 
   async rateProduct(index: number, stars: number) {
