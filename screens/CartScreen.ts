@@ -28,6 +28,11 @@ class CartScreen {
     return $('id=com.saucelabs.mydemoapp.android:id/totalPriceTV');
   }
 
+  // Same id as the Add to cart button on the product detail
+  get checkoutButton() {
+    return $('id=com.saucelabs.mydemoapp.android:id/cartBt');
+  }
+
   get productNames() {
     return productNames();
   }
@@ -66,6 +71,10 @@ class CartScreen {
 
   async goShopping() {
     await this.goShoppingButton.click();
+  }
+
+  async proceedToCheckout() {
+    await this.checkoutButton.click();
   }
 
   private async isListShown() {
