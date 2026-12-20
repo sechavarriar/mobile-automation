@@ -102,7 +102,7 @@ Accessibility and UX findings go to the README with an id. Current findings:
 
 | Id | Finding | Source |
 |---|---|---|
-| A11Y-01 | Username and password fields have no `content-desc`, and their visible labels are separate text views, so a screen reader announces them only as "edit box" | `PLATFORM` |
+| A11Y-01 | Username and password fields, and every field of the checkout, have no `content-desc`, and their visible labels are separate text views, so a screen reader announces them only as "edit box" | `PLATFORM` |
 | A11Y-02 | The "Products" title has `content-desc` "title", which overrides the visible text for screen readers, and it is not marked as a heading | `PLATFORM` |
 | A11Y-03 | The login error messages (`nameErrorTV`, `passwordErrorTV`) are not announced when they appear (`live-region` 0) | `PLATFORM` |
 | A11Y-04 | The Login button shows "Login" but its `content-desc` is "Tap to login with given credentials", which replaces the visible name for screen readers and is phrased as an instruction | `PLATFORM` |
@@ -110,18 +110,21 @@ Accessibility and UX findings go to the README with an id. Current findings:
 | A11Y-06 | The app is locked to portrait. WCAG 2.1 SC 1.3.4 (Orientation) asks content not to be restricted to one orientation unless essential; users with a device mounted in landscape cannot use it | `PLATFORM` |
 | A11Y-07 | The "Login" screen title (`loginTV`) is not marked as a heading (`heading="false"`), so screen reader users cannot jump to it with heading navigation | `PLATFORM` |
 | A11Y-08 | In the catalog, product name and price have `content-desc` "Product Title" and "Product Price", and the image "Product Image", the same for every product. The `content-desc` overrides the visible text, so a screen reader announces "Product Title" instead of the product name and cannot tell products apart | `PLATFORM` |
-| A11Y-09 | The rating stars, in the catalog, on the product detail and in the cart, have no `content-desc` and their state is not exposed (`selected="false"` before and after rating, also while some are drawn filled): a screen reader user cannot tell what a star does (in the cart they are not clickable) or what the current rating is | `PLATFORM` |
+| A11Y-09 | The rating stars, in the catalog, on the product detail, in the cart and in the order review, have no `content-desc` and their state is not exposed (`selected="false"` before and after rating, also while some are drawn filled): a screen reader user cannot tell what a star does (in the cart they are not clickable) or what the current rating is | `PLATFORM` |
 | A11Y-10 | The sort button's `content-desc` "Shows current sorting order and displays available sorting options" promises the current order but never changes; the order is only shown by the icon. It is also a long description instead of a short name | `PLATFORM` |
 | A11Y-11 | In the sort dialog the selected option is not exposed (`selected` and `checked` are `false` on every option); the selection is a separate tick image, so a screen reader does not announce which order is active | `PLATFORM` |
 | A11Y-12 | The cart button's `content-desc` "View cart" does not include the item count; the count is a separate text view without context | `PLATFORM` |
 | A11Y-13 | On the product detail the chosen colour is not exposed as a state: every option has `selected="false"`; the only sign is an extra image inside the chosen option (`aroundIV`) whose `content-desc` "Indicates when color is selected" describes the widget instead of saying "selected". The clickable option has no `content-desc` (the colour name is on a non-clickable child) | `PLATFORM` |
 | A11Y-14 | On the product detail and in the cart the quantity (`noTV`) has no label or `content-desc`, so a screen reader announces only a number, without saying that it is the quantity | `PLATFORM` |
 | A11Y-15 | The Add to cart button shows "Add to cart" but its `content-desc` is "Tap to add product to cart", which replaces the visible name and is phrased as an instruction (same pattern as A11Y-04) | `PLATFORM` |
-| A11Y-16 | The product image, on the product detail and in the cart, has `content-desc` "Displays selected product", the same for every product: it describes the widget instead of the product | `PLATFORM` |
+| A11Y-16 | The product image, on the product detail, in the cart and in the order review, has `content-desc` "Displays selected product", the same for every product: it describes the widget instead of the product | `PLATFORM` |
 | A11Y-17 | At quantity 0 the "−" button does nothing but is exposed as `enabled="true"` and looks the same as at quantity 1: neither screen reader users nor sighted users can tell that it is inactive | `PLATFORM` |
-| A11Y-18 | In the cart the chosen colour is shown only as a coloured circle (`colorIV`) with `content-desc` "Displays color of selected product", the same for every colour: a screen reader user, or a colour-blind shopper, cannot tell which colour is in the cart | `PLATFORM` |
+| A11Y-18 | In the cart and in the order review the chosen colour is shown only as a coloured circle (`colorIV`) with `content-desc` "Displays color of selected product", the same for every colour: a screen reader user, or a colour-blind shopper, cannot tell which colour is in the cart | `PLATFORM` |
 | A11Y-19 | In the cart, the remove button shows "Remove Item" but its `content-desc` is "Removes product from cart", which replaces the visible name for screen readers and does not say which product it removes | `PLATFORM` |
 | A11Y-20 | The "Proceed To Checkout" button in the cart has `content-desc` "Confirms products for checkout", which replaces the visible name for screen readers (same pattern as A11Y-04 and A11Y-15) | `PLATFORM` |
+| A11Y-21 | The checkout buttons and the billing checkbox have a `content-desc` that replaces the visible name for screen readers: "To Payment" is "Saves user info for checkout", "Place Order" is "Completes the process of checkout" (same pattern as A11Y-04, A11Y-15 and A11Y-20) | `PLATFORM` |
+| A11Y-22 | The "?" icon next to Security Code has no `content-desc` and is not clickable: it suggests help that nobody can open, and a screen reader does not announce it | `PLATFORM` |
+| A11Y-23 | In the payment step the error icons of Full Name and Card Number have no `content-desc` (in the shipping step they say "Indicates error"). As Card Number has no message either (OBS-14), a screen reader user does not learn that it is wrong | `PLATFORM` |
 | OBS-01 | Login accepts any username and password, except the locked out user, while the screen implies that only the listed users are valid. Treated as a known limitation of the demo app | `APP_TEXT` |
 | OBS-02 | The locked out message is shown in the password error view (`passwordErrorTV`), although the problem is the account, not the password. A user may think the password is wrong | `APP_TEXT` |
 | OBS-03 | With both login fields empty only "Username is required" appears; the shopper learns about the missing password only on a second attempt | `PLATFORM` |
@@ -129,9 +132,17 @@ Accessibility and UX findings go to the README with an id. Current findings:
 | OBS-05 | The "Test.allTheThings() T-Shirt" products are shown with photos of long-sleeve sweatshirts, so the picture contradicts the product name | `APP_TEXT` |
 | OBS-06 | The catalog sells "Sauce Labs Backpack (green)" as its own product, and "Sauce Labs Backpack" also offers a Green colour: the same backpack in a different green. Both are called "green", so the shopper cannot tell from the name which shade they get | `APP_TEXT` |
 | OBS-07 | On the product detail, choosing another colour does not change the product image (the Backpack stays black with Blue chosen), although the image's `content-desc` says it "Displays selected product": the shopper cannot see the colour they chose. The cart shows the same black image with Blue chosen | `APP_TEXT` |
-| OBS-08 | With one product the cart total reads "1 Items" instead of "1 Item" | `APP_TEXT` |
+| OBS-08 | With one product the total in the cart and in the order review reads "1 Items" instead of "1 Item" | `APP_TEXT` |
 | OBS-09 | Tapping the second product in the catalog closes the app (crash), whatever the sort order. It also happened with products further down the list, so some products cannot be opened or added to the cart, such as "Sauce Labs Bike Light" | `APP_TEXT` |
 | OBS-10 | "Sauce Labs Bolt T-Shirt" is added 10 times instead of once: one tap on Add to cart with quantity 1 takes the cart count to "10" | `APP_TEXT` |
+| OBS-11 | When the shopper goes through the checkout again without closing the app, entering a different billing address replaces the delivery address: the review shows the billing details under "Deliver Address", so the order would go to the wrong place. In the first checkout after opening the app both addresses are right | `APP_TEXT` |
+| OBS-12 | The review does not show Address Line 2 in the delivery address, although the billing address does show it. The shopper cannot see that the floor or apartment is missing | `APP_TEXT` |
+| OBS-13 | The payment step does not validate the card: it accepts the number "4111" and the expiration date "03/20", already past. Treated as a known limitation of the demo app, like OBS-01 | `ASSUMPTION` |
+| OBS-14 | With an empty card number only a red border and an icon appear, without a message; the other payment fields do show one. The messages of those fields say "Value looks invalid." when they are just empty | `APP_TEXT` |
+| OBS-15 | Two messages of the shipping step look cut off: "Please provide your zip" and "Please provide your". The second one does not say what is missing | `APP_TEXT` |
+| OBS-16 | "Checkout Complete" still shows "1" on the cart icon; it disappears on going back to the catalog. The shopper may think that the order was not placed | `APP_TEXT` |
+| OBS-17 | The review shows the full card number, and the security code is visible while it is typed (`password="false"`). It is common to show only the last four digits | `ASSUMPTION` |
+| OBS-18 | The delivery cost first appears at the review step, and only after scrolling: the total goes from "$ 29.99" in the cart to "$ 35.98" without an explanation next to it | `APP_TEXT` |
 
 Before reporting a finding, rule out your own actions: reproduce it from a clean app state.
 

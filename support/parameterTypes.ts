@@ -1,7 +1,9 @@
 import { defineParameterType } from '@wdio/cucumber-framework';
 import type { UserType } from './users.js';
 import type { LoginField } from '../screens/LoginScreen.js';
+import type { PaymentField } from '../screens/PaymentScreen.js';
 import type { SortOrder } from '../screens/ProductsScreen.js';
+import type { ShippingField } from '../screens/ShippingScreen.js';
 
 // Literal on purpose: the VS Code Cucumber extension cannot evaluate computed regexps.
 // Keep in sync with the keys in support/users.ts.
@@ -30,4 +32,18 @@ defineParameterType({
   name: 'ordinal',
   regexp: /first|second/,
   transformer: (ordinal: string) => (ordinal === 'first' ? 0 : 1),
+});
+
+// Literal on purpose, like the others. Keep in sync with ShippingField in screens/ShippingScreen.ts
+// and PaymentField in screens/PaymentScreen.ts. Quoted in Gherkin because the shopper reads them on screen.
+defineParameterType({
+  name: 'shippingField',
+  regexp: /"(Full Name|Address Line 1|City|Zip Code|Country)"/,
+  transformer: (field: string) => field as ShippingField,
+});
+
+defineParameterType({
+  name: 'paymentField',
+  regexp: /"(Full Name|Card Number|Expiration Date|Security Code)"/,
+  transformer: (field: string) => field as PaymentField,
 });

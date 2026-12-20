@@ -25,6 +25,7 @@ End-to-end tests for [Sauce Labs My Demo App](https://github.com/saucelabs/my-de
 | Catalog | 7 | Default order, sorting by name and by price, order kept after viewing a product, opening a product, rating a product |
 | Product detail | 9 | Adding to the cart, quantity up and down, quantity limits at zero, adding the same product twice, rating, quantity kept after leaving the app |
 | Cart | 11 | Products, quantities and totals, changing a quantity, removing products, the empty cart, the cart kept after logging in, and two products that the app does not add correctly |
+| Checkout | 16 | Logging in to check out, shipping and payment details, required and optional fields, reviewing the order, a different billing address, completing the purchase, the empty cart afterwards, and three problems of the app |
 
 Tags: `@smoke` is the critical path, kept to one scenario (a registered shopper logs in) so that pull request checks stay short; `@regression` is every scenario, `@negative` marks rejected actions, `@bug` marks scenarios that fail because of a known bug of the app, together with its finding (`@OBS-09`), and each scenario also has its case id (`@LOG-03`, `@CAT-02`, `@PRD-04`).
 
@@ -151,7 +152,7 @@ Accessibility and UX issues found while designing the tests. They are reported h
 
 | Id | Finding |
 |---|---|
-| A11Y-01 | The username and password fields have no accessible name. A screen reader announces them only as "edit box" |
+| A11Y-01 | The username and password fields, and every field of the checkout, have no accessible name. A screen reader announces them only as "edit box" |
 | A11Y-02 | The "Products" title has the content description "title", which replaces the visible text for screen readers, and it is not marked as a heading |
 | A11Y-03 | The login error messages are not announced when they appear (`live-region` is off) |
 | A11Y-04 | The Login button is announced as "Tap to login with given credentials" instead of its visible name, "Login" |
@@ -159,18 +160,21 @@ Accessibility and UX issues found while designing the tests. They are reported h
 | A11Y-06 | The app is locked to portrait, against WCAG 2.1 SC 1.3.4 (Orientation) |
 | A11Y-07 | The "Login" title is not marked as a heading, so it cannot be reached with heading navigation |
 | A11Y-08 | In the catalog, every product name is announced as "Product Title" and every price as "Product Price", so a screen reader user cannot tell products apart |
-| A11Y-09 | The rating stars, in the catalog, on the product detail and in the cart, have no accessible name and do not expose the current rating |
+| A11Y-09 | The rating stars, in the catalog, on the product detail, in the cart and in the order review, have no accessible name and do not expose the current rating |
 | A11Y-10 | The sort button is announced as "Shows current sorting order and displays available sorting options", but it never says which order is active |
 | A11Y-11 | The sort dialog does not expose which option is selected; the selection is only a tick image |
 | A11Y-12 | The cart button is announced as "View cart" without the number of items in it |
 | A11Y-13 | On the product detail, the chosen colour is not exposed as selected; the only sign is a ring image, and the colour options have no accessible name |
 | A11Y-14 | The quantity on the product detail and in the cart has no label, so a screen reader announces only a number |
 | A11Y-15 | The Add to cart button is announced as "Tap to add product to cart" instead of its visible name, "Add to cart" |
-| A11Y-16 | The product image, on the product detail and in the cart, is announced as "Displays selected product" for every product, instead of naming the product |
+| A11Y-16 | The product image, on the product detail, in the cart and in the order review, is announced as "Displays selected product" for every product, instead of naming the product |
 | A11Y-17 | At quantity 0 the "−" button does nothing, but it is announced as enabled and looks the same as at quantity 1 |
-| A11Y-18 | In the cart, the chosen colour is only a coloured circle, announced the same for every colour, so a screen reader user or a colour-blind shopper cannot tell which colour is in the cart |
+| A11Y-18 | In the cart and in the order review, the chosen colour is only a coloured circle, announced the same for every colour, so a screen reader user or a colour-blind shopper cannot tell which colour is in the cart |
 | A11Y-19 | In the cart, the Remove Item button is announced as "Removes product from cart", without its visible name or which product it removes |
 | A11Y-20 | The Proceed To Checkout button is announced as "Confirms products for checkout" instead of its visible name |
+| A11Y-21 | The checkout buttons and the billing checkbox are announced with a description instead of their visible name: "To Payment" is "Saves user info for checkout" and "Place Order" is "Completes the process of checkout" |
+| A11Y-22 | The "?" icon next to Security Code has no accessible name and cannot be tapped, so the help it suggests is not available to anyone |
+| A11Y-23 | In the payment step, the error icons of Full Name and Card Number have no accessible name. Card Number has no message either (OBS-14), so a screen reader user does not learn that it is wrong |
 | OBS-01 | Login accepts any username and password except the locked out user, although the screen suggests that only the listed users are valid. Treated as a known limitation of the demo app |
 | OBS-02 | The locked out message appears under the password field, so the user may think the password is wrong when the problem is the account |
 | OBS-03 | With both fields empty, only "Username is required" appears. The user learns about the missing password only on a second attempt |
@@ -178,9 +182,17 @@ Accessibility and UX issues found while designing the tests. They are reported h
 | OBS-05 | The "Test.allTheThings() T-Shirt" products are shown with photos of long-sleeve sweatshirts |
 | OBS-06 | The catalog sells "Sauce Labs Backpack (green)" as its own product, and "Sauce Labs Backpack" also offers a Green colour in another shade, so the name does not tell the shopper which green they get |
 | OBS-07 | On the product detail, choosing another colour does not change the product image, so the shopper cannot see the colour they chose. The cart shows the same image |
-| OBS-08 | With one product, the cart total reads "1 Items" instead of "1 Item" |
+| OBS-08 | With one product, the total in the cart and in the order review reads "1 Items" instead of "1 Item" |
 | OBS-09 | Tapping the second product in the catalog closes the app (crash), whatever the sort order. It also happened with products further down the list, so some products cannot be opened or added to the cart, such as "Sauce Labs Bike Light". CRT-10 fails until the app is fixed |
 | OBS-10 | One tap on Add to cart adds 10 "Sauce Labs Bolt T-Shirt" instead of 1. CRT-11 fails until the app is fixed |
+| OBS-11 | When the shopper goes through the checkout again without closing the app, a different billing address replaces the delivery address, so the order would go to the wrong place. CHK-16 fails until the app is fixed |
+| OBS-12 | The order review does not show Address Line 2 of the delivery address, although it shows it for the billing address. CHK-07 fails until the app is fixed |
+| OBS-13 | The payment step accepts an incomplete card number ("4111") and an expired date ("03/20"). Treated as a known limitation of the demo app |
+| OBS-14 | An empty card number gets a red border and an icon but no message. The other empty payment fields say "Value looks invalid." instead of saying that they are required. CHK-14 fails until the app is fixed |
+| OBS-15 | Two messages of the shipping step look cut off: "Please provide your zip" and "Please provide your". The second one does not say what is missing |
+| OBS-16 | "Checkout Complete" still shows "1" on the cart icon until the shopper goes back to the catalog, so they may think that the order was not placed |
+| OBS-17 | The order review shows the full card number, and the security code is visible while it is typed |
+| OBS-18 | The delivery cost first appears in the order review, below the visible area, so the total goes up without an explanation next to it |
 
 ## Assumptions
 
@@ -196,6 +208,10 @@ Expected outcomes that come from the team's own judgment, not from something the
 | PRD-11 | At quantity 0 the "−" button does nothing, so the quantity stops at zero | 2026-12-17 |
 | CRT-06 | Products added while logged out stay in the cart after logging in | 2026-12-19 |
 | CRT-08 | At quantity 1 in the cart, the "−" button removes the product | 2026-12-19 |
+| CHK-01, CHK-02 | A shopper who is not logged in is asked to log in before checking out, and then continues with the checkout | 2026-12-20 |
+| CHK-04 | The cart is empty once the shopper goes back to the catalog after a purchase | 2026-12-20 |
+| CHK-06, CHK-07, CHK-08 | The order review shows the whole delivery address and the payment method | 2026-12-20 |
+| CHK-09 | The shopper can enter a billing address different from the shipping one, and the order review shows it | 2026-12-20 |
 
 ## Tooling notes
 
@@ -205,7 +221,3 @@ Expected outcomes that come from the team's own judgment, not from something the
 - **Node from `.nvmrc`.** The CI reads the same file as developers, so there is one place to change the version. The `engines` field and `engine-strict` in `.npmrc` make `npm ci` fail fast on an older Node.
 - **Allure 3, not the classic CLI.** It runs on Node, so neither the developer nor the CI needs Java to build the report.
 - **Markdown is not formatted by Prettier.** The docs are mostly tables, and Prettier pads every cell: a one-word edit would rewrite the whole table in the diff.
-
-## Roadmap
-
-- Checkout flow
