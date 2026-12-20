@@ -10,7 +10,7 @@ Never from what the app does today. Use the first source that applies:
 |---|---|
 | `APP_TEXT` | What the app itself shows or promises on screen (labels, messages, instructions such as "Select a username and password from the list below") |
 | `PLATFORM` | Android behavior and accessibility guidelines |
-| `ASSUMPTION` | Own judgment. Needs explicit approval from the user and is listed in the README |
+| `ASSUMPTION` | Own judgment. Needs explicit approval from the user and is listed in `docs/assumptions.md` |
 
 If two sources contradict each other, write it down and let the user decide.
 
@@ -18,7 +18,7 @@ If two sources contradict each other, write it down and let the user decide.
 
 - Never change an expected value to make a test pass.
 - Never hide a failure: no skipped steps, no `try/catch` that swallows errors, no optional assertions, no retries on assertion failures.
-- A behavior that the app cannot meet by design is documented in the README as a finding (section 9), not automated as a test that always fails. Example: login accepts any credentials except the locked out user, so no test asserts that wrong credentials are rejected.
+- A behavior that the app cannot meet by design is documented in `docs/findings.md` as a finding (section 9), not automated as a test that always fails. Example: login accepts any credentials except the locked out user, so no test asserts that wrong credentials are rejected.
 - **Known app bugs:** a scenario that fails because of a confirmed bug of the app is tagged `@bug` plus the id of its finding (`@bug @OBS-09`). The nightly regression in CI leaves `@bug` out, so a red night always means something new. This does not hide the failure:
   - Only with a finding in section 9 and the user's approval. Never for a flaky test, a test code error or a failure that has not been investigated.
   - The scenario keeps `@regression` and its expected values, and still runs, red, with `npm test` or with the tag `@bug`.
@@ -98,7 +98,7 @@ If two sources contradict each other, write it down and let the user decide.
 
 ## 9. Findings
 
-Accessibility and UX findings go to the README with an id. Current findings:
+Accessibility and UX findings go to `docs/findings.md` with an id. Current findings:
 
 | Id | Finding | Source |
 |---|---|---|

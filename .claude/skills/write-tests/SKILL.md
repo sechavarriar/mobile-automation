@@ -27,7 +27,8 @@ Screen or flow: $ARGUMENTS (if empty, ask which one).
 | `screens/` | New getters and actions on the existing screen classes, or a new class for a new screen. No assertions |
 | `steps/<screen>.steps.ts` | Only the steps this screen needs. Assertions live here. Shared steps stay where they are |
 | `support/` | Test data (personas in `users.ts`) and hooks. Nothing else unless justified |
-| `README.md` | The Coverage row for the screen (scenario count and what it includes), the findings and assumptions approved in the matrix, and the Roadmap. Same plain wording as the existing rows; the full detail stays in the matrix and in `qa-rules.md` |
+| `README.md` | The Coverage row for the screen (scenario count and what it includes) and the numbers: scenarios, screens and findings at the top, findings wherever they are repeated, and scenarios that fail because of the app. It is the page for recruiters and other non-technical readers: keep it short and leave the detail in `docs/` |
+| `docs/findings.md`, `docs/assumptions.md` | The findings and assumptions approved in the matrix. Same plain wording as the existing rows; the full detail stays in the matrix and in `qa-rules.md` |
 
 - Expected outcomes, texts and personas are copied exactly from the matrix.
 - Gherkin follows section 6 of the rules: a non-technical reader must understand it.
@@ -45,8 +46,8 @@ Screen or flow: $ARGUMENTS (if empty, ask which one).
    - If unsure which one it is, leave it red and report it.
 5. Prove each new assertion can fail (section 7 of the rules): change the expected value once, run, confirm the failure, and restore it. Confirm with `git diff` that nothing was left changed.
 6. Run the whole suite (`npm test`) to confirm that the existing scenarios still pass.
-7. Check that the README matches: the Coverage count equals the case id tags in `features/<screen>.feature`, and every approved finding and assumption of the matrix is listed.
+7. Check that the documents match: the Coverage count equals the case id tags in `features/<screen>.feature`, the README numbers equal the totals (scenarios, `@bug` scenarios, rows in `docs/findings.md`), and every approved finding and assumption of the matrix is listed in `docs/`.
 
 ## Closing
 
-Report the files created or changed (including the README sections), the cases implemented, how many pass and fail, each failure with expected and received values, the cases not implemented and why, and how each assertion was proven to fail. Recommend running the `test-reviewer` agent. Do not commit.
+Report the files created or changed (including the README and `docs/`), the cases implemented, how many pass and fail, each failure with expected and received values, the cases not implemented and why, and how each assertion was proven to fail. Recommend running the `test-reviewer` agent. Do not commit.
