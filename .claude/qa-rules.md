@@ -92,7 +92,7 @@ If two sources contradict each other, write it down and let the user decide.
 
 ## 8. Test independence
 
-- Every scenario starts from a clean app. The `Before` hook in `support/hooks.ts` clears the app data (`mobile: clearApp`) and relaunches the app.
+- Every scenario starts from a clean app. The `Before` hook in `support/hooks.ts` clears the app data (`mobile: clearApp`) and relaunches the app (`startApp` in `support/app.ts`, which reopens it once if it freezes on its loading screen).
 - No scenario relies on the state left by another one. Each scenario must pass alone and in any order.
 - `noReset` stays `false` in `wdio.conf.ts`. `noReset: true` is only for exploring with the Inspector.
 
