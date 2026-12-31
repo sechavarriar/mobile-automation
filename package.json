@@ -32,14 +32,14 @@
     "@wdio/spec-reporter": "^10.2.0",
     "allure": "^3.34.1",
     "appium": "^4.1.0",
-    "appium-uiautomator2-driver": "^10.8.7",
+    "appium-uiautomator2-driver": "^10.12.5",
     "eslint": "^10.17.0",
     "eslint-config-prettier": "^10.2.0",
     "eslint-plugin-wdio": "^10.2.0",
-    "globals": "^17.15.0",
+    "globals": "^17.15.1",
     "prettier": "^3.10.3",
     "tsx": "^4.23.16",
     "typescript": "~6.0.3",
-    "typescript-eslint": "^8.76.0"
+    "typescript-eslint": "^8.77.0"
   }
 }
